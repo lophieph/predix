@@ -1,0 +1,3067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Predix — Documentation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   TOKENS
+============================================================ */
+:root {
+  --black:   #080808;
+  --black2:  #111111;
+  --black3:  #1a1a1a;
+  --black4:  #242424;
+  --grey1:   #2e2e2e;
+  --grey2:   #444444;
+  --grey3:   #666666;
+  --grey4:   #999999;
+  --grey5:   #cccccc;
+  --white:   #f5f5f0;
+  --white2:  #e0e0d8;
+  --orange:  #ff6b00;
+  --orange2: #ff8c33;
+  --orange3: rgba(255,107,0,0.12);
+  --orange4: rgba(255,107,0,0.06);
+  --mono:    'Share Tech Mono', monospace;
+  --sans:    'Syne', sans-serif;
+  --dmono:   'DM Mono', monospace;
+  --sidebar: 268px;
+  --hdr:     48px;
+}
+
+/* ============================================================
+   RESET + BASE
+============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--sans);
+  background: var(--black);
+  color: var(--white);
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  cursor: crosshair;
+}
+
+/* pixel dot grid texture */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(circle, #2a2a2a 1px, transparent 1px);
+  background-size: 24px 24px;
+  opacity: 0.35;
+  pointer-events: none;
+  z-index: 0;
+}
+
+a { color: var(--orange); text-decoration: none; cursor: crosshair; }
+a:hover { color: var(--orange2); }
+
+::-webkit-scrollbar { width: 3px; height: 3px; }
+::-webkit-scrollbar-track { background: var(--black2); }
+::-webkit-scrollbar-thumb { background: var(--grey1); }
+::-webkit-scrollbar-thumb:hover { background: var(--orange); }
+
+/* ============================================================
+   HEADER
+============================================================ */
+header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--hdr);
+  background: var(--black);
+  border-bottom: 1px solid var(--grey1);
+  display: flex;
+  align-items: center;
+  padding: 0 0 0 20px;
+  gap: 0;
+  z-index: 200;
+}
+
+.hdr-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  flex-shrink: 0;
+  padding-right: 20px;
+  border-right: 1px solid var(--grey1);
+  height: 100%;
+}
+
+.logo-px {
+  width: 26px; height: 26px;
+  background: var(--orange);
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  grid-template-rows: repeat(4,1fr);
+  gap: 2px;
+  padding: 4px;
+  flex-shrink: 0;
+}
+.logo-px span {
+  background: var(--black);
+  display: block;
+}
+.logo-px span:nth-child(1),
+.logo-px span:nth-child(4),
+.logo-px span:nth-child(5),
+.logo-px span:nth-child(8),
+.logo-px span:nth-child(9),
+.logo-px span:nth-child(12),
+.logo-px span:nth-child(13),
+.logo-px span:nth-child(16) { background: transparent; }
+
+.hdr-wordmark {
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--white);
+  text-transform: uppercase;
+}
+
+.hdr-sep {
+  width: 1px;
+  height: 100%;
+  background: var(--grey1);
+}
+
+/* doc type switcher */
+.doc-switcher {
+  display: flex;
+  height: 100%;
+  margin-left: 0;
+}
+
+.doc-tab {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 20px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--grey3);
+  cursor: crosshair;
+  border-right: 1px solid var(--grey1);
+  transition: color 0.15s, background 0.15s;
+  position: relative;
+}
+.doc-tab:hover { color: var(--grey5); background: var(--black2); }
+.doc-tab.active {
+  color: var(--orange);
+  background: var(--orange4);
+}
+.doc-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--orange);
+}
+.tab-dot {
+  width: 5px; height: 5px;
+  background: currentColor;
+}
+
+.hdr-right {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-left: auto;
+  height: 100%;
+}
+
+.hdr-link {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 16px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--grey3);
+  text-decoration: none;
+  border-left: 1px solid var(--grey1);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  transition: color 0.15s, background 0.15s;
+  cursor: crosshair;
+}
+.hdr-link:hover { color: var(--white); background: var(--black2); }
+
+.hdr-badge {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 16px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--orange);
+  background: var(--orange4);
+  border-left: 1px solid var(--grey1);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: crosshair;
+}
+.hdr-badge::before {
+  content: '';
+  width: 5px; height: 5px;
+  background: var(--orange);
+  display: inline-block;
+  margin-right: 7px;
+  animation: blink 1.4s step-end infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+/* ============================================================
+   LAYOUT
+============================================================ */
+.shell {
+  display: flex;
+  padding-top: var(--hdr);
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+/* ============================================================
+   SIDEBAR
+============================================================ */
+aside {
+  width: var(--sidebar);
+  flex-shrink: 0;
+  position: fixed;
+  top: var(--hdr);
+  bottom: 0;
+  left: 0;
+  overflow-y: auto;
+  border-right: 1px solid var(--grey1);
+  background: var(--black);
+  padding: 0 0 60px;
+}
+
+/* scanline effect on sidebar */
+aside::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 3px,
+    rgba(255,255,255,0.012) 3px,
+    rgba(255,255,255,0.012) 4px
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.nav-wrap { position: relative; z-index: 1; }
+
+.nav-section { padding: 0; }
+
+.nav-group-hdr {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 16px 7px;
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--grey2);
+}
+.nav-group-hdr::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--grey1);
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 16px;
+  font-family: var(--dmono);
+  font-size: 12px;
+  color: var(--grey3);
+  cursor: crosshair;
+  transition: color 0.12s, background 0.12s;
+  border-left: 2px solid transparent;
+  text-decoration: none;
+  line-height: 1.3;
+}
+.nav-item:hover {
+  color: var(--white2);
+  background: rgba(255,255,255,0.03);
+}
+.nav-item.active {
+  color: var(--orange);
+  border-left-color: var(--orange);
+  background: var(--orange4);
+}
+.nav-item.active .nav-px { background: var(--orange); }
+
+.nav-px {
+  width: 4px; height: 4px;
+  background: var(--grey2);
+  flex-shrink: 0;
+  transition: background 0.12s;
+}
+
+/* ============================================================
+   MAIN CONTENT
+============================================================ */
+main {
+  margin-left: var(--sidebar);
+  flex: 1;
+  min-width: 0;
+}
+
+.doc-panel {
+  display: none;
+}
+.doc-panel.active {
+  display: block;
+}
+
+.page {
+  display: none;
+  max-width: 860px;
+  padding: 56px 64px 100px;
+  animation: pgIn 0.18s ease;
+}
+.page.active { display: block; }
+
+@keyframes pgIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   TYPOGRAPHY
+============================================================ */
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.eyebrow::before {
+  content: '';
+  width: 16px; height: 1px;
+  background: var(--orange);
+}
+
+h1 {
+  font-family: var(--sans);
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--white);
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+
+h2 {
+  font-family: var(--sans);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--white);
+  margin-top: 52px;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--grey1);
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+h2::before {
+  content: '//';
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--orange);
+  font-weight: 400;
+}
+
+h3 {
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--white2);
+  margin-top: 28px;
+  margin-bottom: 10px;
+  letter-spacing: 0.01em;
+}
+
+h4 {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--grey3);
+  margin-top: 20px;
+  margin-bottom: 8px;
+}
+
+p {
+  color: var(--grey5);
+  line-height: 1.8;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+p strong { color: var(--white); font-weight: 600; }
+
+/* lead */
+.lead {
+  font-family: var(--dmono);
+  font-size: 14px;
+  color: var(--grey4);
+  line-height: 1.8;
+  border-left: 2px solid var(--orange);
+  padding: 14px 20px;
+  background: var(--orange4);
+  margin-bottom: 36px;
+}
+
+/* ============================================================
+   CODE
+============================================================ */
+code {
+  font-family: var(--mono);
+  font-size: 12px;
+  background: var(--black3);
+  border: 1px solid var(--grey1);
+  padding: 1px 6px;
+  color: var(--orange2);
+  letter-spacing: 0.02em;
+}
+
+pre {
+  background: var(--black2);
+  border: 1px solid var(--grey1);
+  margin: 20px 0;
+  position: relative;
+  overflow-x: auto;
+}
+
+.pre-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--grey1);
+  background: var(--black3);
+}
+
+.pre-lang {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--grey3);
+}
+
+.pre-copy {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--grey3);
+  background: none;
+  border: 1px solid var(--grey1);
+  padding: 3px 9px;
+  cursor: crosshair;
+  transition: all 0.15s;
+}
+.pre-copy:hover { color: var(--orange); border-color: var(--orange); }
+.pre-copy.ok { color: var(--orange); border-color: var(--orange); }
+
+pre code {
+  display: block;
+  padding: 16px;
+  background: none;
+  border: none;
+  color: var(--grey5);
+  font-size: 12.5px;
+  line-height: 1.75;
+  white-space: pre;
+  letter-spacing: 0.01em;
+}
+
+/* syntax */
+.kw  { color: #ff6b99; }
+.str { color: #7ecf8e; }
+.num { color: #ffb347; }
+.cm  { color: #484848; font-style: italic; }
+.fn  { color: #79b8ff; }
+.key { color: var(--white2); }
+.val { color: #ffd580; }
+.sol { color: #c792ea; }
+
+/* ============================================================
+   CALLOUTS
+============================================================ */
+.callout {
+  display: flex;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid;
+  margin: 20px 0;
+  font-size: 13px;
+  line-height: 1.65;
+  position: relative;
+}
+.callout::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px; height: 100%;
+}
+.callout-body { color: var(--grey5); }
+.callout-body strong { color: var(--white); font-weight: 600; display: block; margin-bottom: 3px; }
+.callout-ico { font-family: var(--mono); font-size: 12px; flex-shrink: 0; margin-top: 2px; }
+
+.callout.note   { border-color: #2a3a4a; background: rgba(96,165,250,0.05); }
+.callout.note::before { background: #60a5fa; }
+.callout.note .callout-ico { color: #60a5fa; }
+
+.callout.warn   { border-color: #3a2e10; background: rgba(251,191,36,0.05); }
+.callout.warn::before { background: #fbbf24; }
+.callout.warn .callout-ico { color: #fbbf24; }
+
+.callout.danger { border-color: #3a1a1a; background: rgba(248,113,113,0.05); }
+.callout.danger::before { background: #f87171; }
+.callout.danger .callout-ico { color: #f87171; }
+
+.callout.tip    { border-color: #2a1e0a; background: var(--orange4); }
+.callout.tip::before { background: var(--orange); }
+.callout.tip .callout-ico { color: var(--orange); }
+
+/* ============================================================
+   TABLES
+============================================================ */
+.tbl-wrap {
+  overflow-x: auto;
+  margin: 20px 0;
+  border: 1px solid var(--grey1);
+}
+
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+
+thead tr { background: var(--black3); }
+thead th {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--grey3);
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--grey1);
+}
+
+tbody tr { border-bottom: 1px solid var(--grey1); transition: background 0.1s; }
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover { background: rgba(255,255,255,0.02); }
+tbody td { padding: 10px 14px; color: var(--grey5); vertical-align: top; }
+tbody td:first-child { font-family: var(--mono); font-size: 11px; color: var(--orange); }
+
+/* ============================================================
+   BADGES
+============================================================ */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border: 1px solid;
+  font-weight: 400;
+}
+.badge-get    { color: #79b8ff; border-color: rgba(121,184,255,0.3); background: rgba(121,184,255,0.07); }
+.badge-post   { color: var(--orange2); border-color: rgba(255,140,51,0.3); background: var(--orange4); }
+.badge-del    { color: #f87171; border-color: rgba(248,113,113,0.3); background: rgba(248,113,113,0.07); }
+.badge-ws     { color: #c792ea; border-color: rgba(199,146,234,0.3); background: rgba(199,146,234,0.07); }
+.badge-req    { color: #fbbf24; border-color: rgba(251,191,36,0.3); background: rgba(251,191,36,0.07); }
+.badge-opt    { color: var(--grey3); border-color: var(--grey1); background: transparent; }
+.badge-live   { color: var(--orange); border-color: rgba(255,107,0,0.3); background: var(--orange4); }
+.badge-soon   { color: var(--grey3); border-color: var(--grey1); background: transparent; }
+
+/* ============================================================
+   ENDPOINT BLOCKS
+============================================================ */
+.endpoint {
+  border: 1px solid var(--grey1);
+  margin: 24px 0;
+  background: var(--black2);
+}
+.ep-hdr {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--grey1);
+  background: var(--black3);
+}
+.ep-path {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--white);
+  letter-spacing: 0.02em;
+}
+.ep-body { padding: 16px; }
+.ep-desc { font-size: 13px; color: var(--grey4); margin-bottom: 16px; line-height: 1.65; }
+
+.params-hdr {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--grey2);
+  margin-bottom: 8px;
+  margin-top: 12px;
+}
+.param-row {
+  display: grid;
+  grid-template-columns: 150px 80px 1fr;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--grey1);
+  font-size: 12.5px;
+  align-items: baseline;
+}
+.param-row:last-child { border-bottom: none; }
+.param-name { font-family: var(--mono); font-size: 12px; color: var(--orange2); }
+.param-type { font-family: var(--mono); font-size: 11px; color: #79b8ff; }
+.param-desc { color: var(--grey4); }
+
+/* ============================================================
+   CARDS
+============================================================ */
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  margin: 20px 0;
+  border: 1px solid var(--grey1);
+  background: var(--grey1);
+}
+.card {
+  background: var(--black2);
+  padding: 20px 22px;
+  transition: background 0.15s;
+  cursor: crosshair;
+}
+.card:hover { background: var(--black3); }
+.card-ico { font-size: 18px; margin-bottom: 10px; }
+.card-title {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 5px;
+  letter-spacing: 0.01em;
+}
+.card-desc { font-size: 12px; color: var(--grey3); line-height: 1.55; }
+
+/* ============================================================
+   ARCHITECTURE DIAGRAM
+============================================================ */
+.arch {
+  border: 1px solid var(--grey1);
+  background: var(--black2);
+  padding: 32px 24px;
+  margin: 24px 0;
+  font-family: var(--mono);
+  font-size: 11px;
+}
+.arch-lbl {
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--grey2);
+  margin-bottom: 10px;
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.arch-lbl:first-child { margin-top: 0; }
+.arch-lbl::after { content: ''; flex: 1; height: 1px; background: var(--grey1); }
+
+.arch-row { display: flex; justify-content: center; gap: 6px; margin: 8px 0; flex-wrap: wrap; }
+.arch-box {
+  padding: 7px 14px;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  border: 1px solid;
+}
+.ab-primary  { border-color: var(--orange); color: var(--orange); background: var(--orange4); }
+.ab-secondary{ border-color: var(--grey2); color: var(--grey4); background: transparent; }
+.ab-oracle   { border-color: #5a3f7a; color: #c792ea; background: rgba(199,146,234,0.07); }
+.arch-arrow  { text-align: center; color: var(--grey2); font-size: 12px; margin: 4px 0; }
+.arch-sep    { height: 1px; background: var(--grey1); margin: 16px 0; }
+
+/* ============================================================
+   CONTRACT ADDRESS
+============================================================ */
+.c-addr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--black3);
+  border: 1px solid var(--grey1);
+  padding: 10px 14px;
+  margin: 6px 0;
+  gap: 12px;
+}
+.c-addr-lbl { font-size: 12px; color: var(--grey4); font-family: var(--dmono); }
+.c-addr-hash { font-family: var(--mono); font-size: 11px; color: var(--orange); cursor: crosshair; letter-spacing: 0.02em; }
+
+/* ============================================================
+   STATS ROW
+============================================================ */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--grey1);
+  border: 1px solid var(--grey1);
+  margin: 20px 0;
+}
+.stat-box {
+  background: var(--black2);
+  padding: 18px 16px;
+}
+.stat-val {
+  font-family: var(--mono);
+  font-size: 22px;
+  color: var(--orange);
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+.stat-lbl {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--grey3);
+}
+
+/* ============================================================
+   COMPARISON TABLE (user docs)
+============================================================ */
+.cmp-tbl td:not(:first-child) { text-align: center; }
+.cmp-tbl .yes { color: var(--orange); font-family: var(--mono); }
+.cmp-tbl .no  { color: var(--grey2);  font-family: var(--mono); }
+.cmp-tbl .hl  { color: var(--white); font-weight: 600; }
+
+/* ============================================================
+   LISTS
+============================================================ */
+ul.dl, ol.dl {
+  list-style: none;
+  margin: 12px 0 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+ul.dl li {
+  display: flex;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--grey5);
+  line-height: 1.65;
+}
+ul.dl li::before {
+  content: '▸';
+  color: var(--orange);
+  font-size: 10px;
+  flex-shrink: 0;
+  margin-top: 3px;
+  font-family: var(--mono);
+}
+ol.dl { counter-reset: c; }
+ol.dl li {
+  counter-increment: c;
+  display: flex;
+  gap: 14px;
+  font-size: 13px;
+  color: var(--grey5);
+  line-height: 1.65;
+}
+ol.dl li::before {
+  content: counter(c, decimal-leading-zero);
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--orange);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+/* ============================================================
+   DIVIDER
+============================================================ */
+hr { border: none; border-top: 1px solid var(--grey1); margin: 40px 0; }
+.px-hr {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 40px 0;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--grey2);
+}
+.px-hr::before, .px-hr::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--grey1);
+}
+
+/* ============================================================
+   BREADCRUMB
+============================================================ */
+.bc {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--grey2);
+  margin-bottom: 30px;
+  letter-spacing: 0.06em;
+}
+.bc span { color: var(--grey1); }
+.bc .cur { color: var(--grey4); }
+
+/* ============================================================
+   PIXEL SEPARATOR
+============================================================ */
+.px-sep {
+  display: flex;
+  gap: 3px;
+  margin: 6px 0 24px;
+}
+.px-sep i { display: block; width: 4px; height: 4px; background: var(--orange); }
+.px-sep i:nth-child(2) { background: var(--grey2); }
+.px-sep i:nth-child(3) { background: var(--grey1); }
+
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <a class="hdr-logo" href="#" onclick="switchDoc('user');return false;">
+    <div class="logo-px">
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <span class="hdr-wordmark">PREDIX</span>
+  </a>
+
+  <div class="doc-switcher">
+    <div class="doc-tab active" id="tab-user" onclick="switchDoc('user')">
+      <div class="tab-dot"></div> User Docs
+    </div>
+    <div class="doc-tab" id="tab-dev" onclick="switchDoc('dev')">
+      <div class="tab-dot"></div> Dev Docs
+    </div>
+  </div>
+
+  <div class="hdr-right">
+    <a class="hdr-link" href="#">Changelog</a>
+    <a class="hdr-link" href="#">GitHub</a>
+    <div class="hdr-badge">Testnet Live</div>
+  </div>
+</header>
+
+<div class="shell">
+
+<!-- ============================================================
+     SIDEBAR — USER
+============================================================ -->
+<aside id="sidebar-user">
+<div class="nav-wrap">
+
+<div class="nav-section">
+  <div class="nav-group-hdr">Getting Started</div>
+  <a class="nav-item active" onclick="show('u','u-intro')"><span class="nav-px"></span>What is Predix?</a>
+  <a class="nav-item" onclick="show('u','u-why-eth')"><span class="nav-px"></span>Why Ethereum?</a>
+  <a class="nav-item" onclick="show('u','u-connect')"><span class="nav-px"></span>Connect Wallet</a>
+  <a class="nav-item" onclick="show('u','u-fund')"><span class="nav-px"></span>Fund Account</a>
+  <a class="nav-item" onclick="show('u','u-first-trade')"><span class="nav-px"></span>Your First Trade</a>
+  <a class="nav-item" onclick="show('u','u-fees')"><span class="nav-px"></span>Fees</a>
+</div>
+
+<div class="nav-section">
+  <div class="nav-group-hdr">How Trading Works</div>
+  <a class="nav-item" onclick="show('u','u-yesno')"><span class="nav-px"></span>YES / NO Positions</a>
+  <a class="nav-item" onclick="show('u','u-leverage')"><span class="nav-px"></span>Understanding Leverage</a>
+  <a class="nav-item" onclick="show('u','u-orders')"><span class="nav-px"></span>Order Types</a>
+  <a class="nav-item" onclick="show('u','u-margin')"><span class="nav-px"></span>Margin & Collateral</a>
+  <a class="nav-item" onclick="show('u','u-liq')"><span class="nav-px"></span>Liquidations</a>
+  <a class="nav-item" onclick="show('u','u-pnl')"><span class="nav-px"></span>PnL Calculation</a>
+</div>
+
+<div class="nav-section">
+  <div class="nav-group-hdr">Markets & Events</div>
+  <a class="nav-item" onclick="show('u','u-cats')"><span class="nav-px"></span>Market Categories</a>
+  <a class="nav-item" onclick="show('u','u-resolution')"><span class="nav-px"></span>Outcome Resolution</a>
+  <a class="nav-item" onclick="show('u','u-disputes')"><span class="nav-px"></span>Dispute Process</a>
+</div>
+
+<div class="nav-section">
+  <div class="nav-group-hdr">$PREDX Token</div>
+  <a class="nav-item" onclick="show('u','u-token')"><span class="nav-px"></span>Token Overview</a>
+  <a class="nav-item" onclick="show('u','u-flywheel')"><span class="nav-px"></span>Revenue Flywheel</a>
+  <a class="nav-item" onclick="show('u','u-staking')"><span class="nav-px"></span>Staking Guide</a>
+  <a class="nav-item" onclick="show('u','u-governance')"><span class="nav-px"></span>Governance</a>
+  <a class="nav-item" onclick="show('u','u-allocation')"><span class="nav-px"></span>Token Allocation</a>
+</div>
+
+<div class="nav-section">
+  <div class="nav-group-hdr">Seasons & Rewards</div>
+  <a class="nav-item" onclick="show('u','u-seasons')"><span class="nav-px"></span>Season System</a>
+  <a class="nav-item" onclick="show('u','u-xp')"><span class="nav-px"></span>Earn XP & Points</a>
+  <a class="nav-item" onclick="show('u','u-leaderboard')"><span class="nav-px"></span>Leaderboard</a>
+  <a class="nav-item" onclick="show('u','u-referral')"><span class="nav-px"></span>Referral Program</a>
+</div>
+
+<div class="nav-section">
+  <div class="nav-group-hdr">Safety & Legal</div>
+  <a class="nav-item" onclick="show('u','u-risk')"><span class="nav-px"></span>Risk Disclosure</a>
+  <a class="nav-item" onclick="show('u','u-regions')"><span class="nav-px"></span>Supported Regions</a>
+  <a class="nav-item" onclick="show('u','u-faq')"><span class="nav-px"></span>FAQ</a>
+  <a class="nav-item" onclick="show('u','u-roadmap')"><span class="nav-px"></span>Roadmap</a>
+</div>
+
+</div>
+</aside>
+
+<!-- ============================================================
+     SIDEBAR — DEV
+============================================================ -->
+<aside id="sidebar-dev" style="display:none">
+<div class="nav-wrap">
+
+<div class="nav-section">
+  <div class="nav-group-hdr">Introduction</div>
+  <a class="nav-item active" onclick="show('d','d-overview')"><span class="nav-px"></span>Overview</a>
+  <a class="nav-item" onclick="show('d','d-quickstart')"><span class="nav-px"></span>Quickstart</a>
+  <a class="nav-item" onclick="show('d','d-auth')"><span class="nav-px"></span>Authentication</a>
+  <a class="nav-item" onclick="show('d','d-errors')"><span class="nav-px"></span>Errors & Rate Limits</a>
+</div>
+
+<div class="nav-section">
+  <div class="nav-group-hdr">Architecture</div>
+  <a class="nav-item" onclick="show('d','d-arch')"><span class="nav-px"></span>System Architecture</a>
+  <a class="nav-item" onclick="show('d','d-oracle')"><span class="nav-px"></span>Oracle Stack</a>
+  <a class="nav-item" onclick="show('d','d-margin-engine')"><span class="nav-px"></span>Margin Engine</a>
+  <a class="nav-item" onclick="show('d','d-settlement')"><span class="nav-px"></span>Settlement</a>
+</div>
+
+<div class="nav-section">
+  <div class="nav-group-hdr">REST API</div>
+  <a class="nav-item" onclick="show('d','d-api-markets')"><span class="nav-px"></span>Markets</a>
+  <a class="nav-item" onclick="show('d','d-api-orders')"><span class="nav-px"></span>Orders</a>
+  <a class="nav-item" onclick="show('d','d-api-positions')"><span class="nav-px"></span>Positions</a>
+  <a class="nav-item" onclick="show('d','d-api-account')"><span class="nav-px"></span>Account</a>
+</div>
+
+<div class="nav-section">
+  <div class="nav-group-hdr">WebSocket API</div>
+  <a class="nav-item" onclick="show('d','d-ws-conn')"><span class="nav-px"></span>Connection & Auth</a>
+  <a class="nav-item" onclick="show('d','d-ws-feeds')"><span class="nav-px"></span>Feeds & Channels</a>
+</div>
+
+<div class="nav-section">
+  <div class="nav-group-hdr">Smart Contracts</div>
+  <a class="nav-item" onclick="show('d','d-c-addrs')"><span class="nav-px"></span>Contract Addresses</a>
+  <a class="nav-item" onclick="show('d','d-c-clob')"><span class="nav-px"></span>CLOB Engine</a>
+  <a class="nav-item" onclick="show('d','d-c-predx')"><span class="nav-px"></span>$PREDX Token</a>
+  <a class="nav-item" onclick="show('d','d-c-staking')"><span class="nav-px"></span>Staking & Governance</a>
+</div>
+
+<div class="nav-section">
+  <div class="nav-group-hdr">SDKs</div>
+  <a class="nav-item" onclick="show('d','d-sdk-js')"><span class="nav-px"></span>JavaScript / TypeScript</a>
+  <a class="nav-item" onclick="show('d','d-sdk-py')"><span class="nav-px"></span>Python</a>
+  <a class="nav-item" onclick="show('d','d-sdk-tg')"><span class="nav-px"></span>Telegram Mini-App</a>
+</div>
+
+<div class="nav-section">
+  <div class="nav-group-hdr">Security</div>
+  <a class="nav-item" onclick="show('d','d-security')"><span class="nav-px"></span>Audits & Bug Bounty</a>
+</div>
+
+</div>
+</aside>
+
+<!-- ============================================================
+     MAIN
+============================================================ -->
+<main>
+
+<!-- ╔══════════════════════════════════════════════════════╗ -->
+<!-- ║  USER DOCS PANEL                                     ║ -->
+<!-- ╚══════════════════════════════════════════════════════╝ -->
+<div class="doc-panel active" id="panel-u">
+
+<!-- U: WHAT IS PREDIX -->
+<div class="page active" id="page-u-intro">
+  <div class="bc">User Docs <span>/</span> <span class="cur">What is Predix?</span></div>
+  <div class="eyebrow">Getting Started</div>
+  <h1>What is Predix?</h1>
+  <div class="px-sep"><i></i><i></i><i></i></div>
+  <div class="lead">Predix is the first high-leverage prediction market built on Ethereum. Trade YES or NO on any real-world event with up to 10× leverage, an institutional-grade order book, and instant on-chain settlement.</div>
+
+  <p>A prediction market prices the probability of a future event. On Predix, that probability becomes a tradable asset — and with up to <strong>10× leverage</strong>, skilled traders can size their conviction aggressively for the first time in the prediction market space.</p>
+
+  <h2>The gap Predix fills</h2>
+
+  <div class="tbl-wrap">
+    <table class="cmp-tbl">
+      <thead><tr><th>Feature</th><th>Polymarket</th><th>Limitless</th><th>Opinion</th><th>Predix</th></tr></thead>
+      <tbody>
+        <tr><td>Prediction markets</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes hl">✓</td></tr>
+        <tr><td>Leverage</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="yes hl">Up to 10×</td></tr>
+        <tr><td>Order book (CLOB)</td><td class="no">AMM</td><td class="no">AMM</td><td class="no">AMM</td><td class="yes hl">CLOB</td></tr>
+        <tr><td>Revenue share</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="yes hl">50% buyback</td></tr>
+        <tr><td>Telegram / Mobile</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="yes hl">✓</td></tr>
+        <tr><td>Season rewards</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="yes hl">✓</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Core product features</h2>
+  <ul class="dl">
+    <li><strong>10× Leverage</strong> — Open leveraged YES/NO positions on any market. Amplify your edge without switching platforms.</li>
+    <li><strong>CLOB Order Book</strong> — Prices are formed by real supply and demand, not AMM curves. Tighter spreads, better execution.</li>
+    <li><strong>Real-time Margin Engine</strong> — Automated margin monitoring and liquidation enforcement, on-chain.</li>
+    <li><strong>Hybrid Oracle Stack</strong> — Pyth + Chainlink + UMA. Accurate, tamper-resistant settlement for every market type.</li>
+    <li><strong>Season Points System</strong> — Farm XP every season. Pre-sale participants earn boosted multipliers.</li>
+    <li><strong>$PREDX Revenue Flywheel</strong> — 50% of trading fees go to weekly buyback and burn, linking volume growth to token value.</li>
+    <li><strong>Mobile + Telegram</strong> — Full trading functionality on mobile and inside Telegram via the native Mini-App.</li>
+  </ul>
+
+  <h2>What you can trade</h2>
+  <div class="stats-row">
+    <div class="stat-box"><div class="stat-val">CRYPTO</div><div class="stat-lbl">Price milestones, network events</div></div>
+    <div class="stat-box"><div class="stat-val">SPORTS</div><div class="stat-lbl">Match outcomes, tournaments</div></div>
+    <div class="stat-box"><div class="stat-val">MACRO</div><div class="stat-lbl">Fed decisions, CPI releases</div></div>
+  </div>
+  <div class="stats-row">
+    <div class="stat-box"><div class="stat-val">POLITICS</div><div class="stat-lbl">Elections, regulatory outcomes</div></div>
+    <div class="stat-box"><div class="stat-val">ENTMT</div><div class="stat-lbl">Award shows, cultural events</div></div>
+    <div class="stat-box"><div class="stat-val">10×</div><div class="stat-lbl">Maximum leverage on all markets</div></div>
+  </div>
+</div>
+
+<!-- U: WHY ETH -->
+<div class="page" id="page-u-why-eth">
+  <div class="bc">User Docs <span>/</span> Getting Started <span>/</span> <span class="cur">Why Ethereum?</span></div>
+  <div class="eyebrow">Getting Started</div>
+  <h1>Why Ethereum?</h1>
+  <div class="px-sep"><i></i><i></i><i></i></div>
+  <div class="lead">Predix is deployed on Ethereum. This is a deliberate choice — security, composability, and institutional-grade liquidity outweigh short-term throughput advantages on alternative chains.</div>
+
+  <h2>Security first</h2>
+  <p>Ethereum is the most battle-tested smart contract platform in existence. Its validator set and consensus mechanism have secured hundreds of billions of dollars in DeFi assets across multiple market cycles. For a protocol that holds user collateral and enforces liquidations, settlement finality on Ethereum L1 is non-negotiable.</p>
+
+  <h2>Composability</h2>
+  <ul class="dl">
+    <li><strong>USDC collateral</strong> — The most liquid on-chain stablecoin. No bridge risk, no liquidity fragmentation.</li>
+    <li><strong>Universal wallet support</strong> — MetaMask, Coinbase Wallet, Ledger, WalletConnect. Every Ethereum wallet works natively.</li>
+    <li><strong>Institutional access</strong> — Market makers and institutional traders already operate Ethereum infrastructure.</li>
+    <li><strong>DeFi integration</strong> — Predix positions and liquidity can compose with lending protocols, vaults, and yield strategies as the protocol matures.</li>
+  </ul>
+
+  <h2>On-chain guarantees</h2>
+  <p>Regardless of the off-chain matching engine, the following are always enforced on Ethereum L1 and accessible by anyone:</p>
+  <ul class="dl">
+    <li>USDC deposits and withdrawals from the margin contract</li>
+    <li>Liquidation execution and collateral distribution</li>
+    <li>Market settlement and outcome payouts</li>
+    <li>$PREDX token burns from the fee treasury</li>
+  </ul>
+
+  <div class="callout note">
+    <div class="callout-ico">ℹ</div>
+    <div class="callout-body"><strong>Scaling infrastructure</strong> Order matching happens off-chain for throughput. Settlement finality is enforced on Ethereum L1. You get speed without sacrificing the security of where your funds actually live.</div>
+  </div>
+</div>
+
+<!-- U: CONNECT WALLET -->
+<div class="page" id="page-u-connect">
+  <div class="bc">User Docs <span>/</span> Getting Started <span>/</span> <span class="cur">Connect Wallet</span></div>
+  <div class="eyebrow">Getting Started</div>
+  <h1>Connect Your Wallet</h1>
+  <div class="px-sep"><i></i><i></i><i></i></div>
+  <div class="lead">Predix is non-custodial. Your funds stay in your wallet until you deposit margin. No account registration or KYC is required to connect.</div>
+
+  <h2>Supported wallets</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Wallet</th><th>Browser</th><th>Mobile</th><th>Hardware</th></tr></thead>
+      <tbody>
+        <tr><td>MetaMask</td><td>✓</td><td>✓</td><td>Via Ledger</td></tr>
+        <tr><td>Coinbase Wallet</td><td>✓</td><td>✓</td><td>—</td></tr>
+        <tr><td>Rainbow</td><td>✓</td><td>✓</td><td>—</td></tr>
+        <tr><td>WalletConnect</td><td>Any WC-compatible</td><td>✓</td><td>—</td></tr>
+        <tr><td>Ledger</td><td>Via MetaMask</td><td>—</td><td>✓</td></tr>
+        <tr><td>Trezor</td><td>Via MetaMask</td><td>—</td><td>✓</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Web app</h2>
+  <ol class="dl">
+    <li>Go to <a href="#">app.predix.io</a></li>
+    <li>Click <strong>Connect Wallet</strong> in the top-right corner</li>
+    <li>Select your wallet provider from the modal</li>
+    <li>Approve the connection request in your wallet</li>
+    <li>Your address will appear in the header once connected</li>
+  </ol>
+
+  <h2>Telegram Mini-App</h2>
+  <ol class="dl">
+    <li>Open <a href="#">@PredixBot</a> on Telegram</li>
+    <li>Tap <strong>Open App</strong></li>
+    <li>Tap <strong>Connect Wallet</strong> inside the Mini-App</li>
+    <li>Select WalletConnect and scan QR, or choose a native mobile wallet</li>
+  </ol>
+
+  <div class="callout warn">
+    <div class="callout-ico">⚠</div>
+    <div class="callout-body"><strong>Ensure you are on Ethereum Mainnet</strong> If your wallet is on a different network, you will be prompted to switch before depositing or trading. Open wallet settings → Networks → Ethereum Mainnet.</div>
+  </div>
+</div>
+
+<!-- U: FUND ACCOUNT -->
+<div class="page" id="page-u-fund">
+  <div class="bc">User Docs <span>/</span> Getting Started <span>/</span> <span class="cur">Fund Account</span></div>
+  <div class="eyebrow">Getting Started</div>
+  <h1>Fund Your Account</h1>
+  <div class="px-sep"><i></i><i></i><i></i></div>
+  <div class="lead">All trading on Predix uses USDC as collateral. Deposit USDC from your wallet into the Predix margin contract to begin trading.</div>
+
+  <h2>What you need</h2>
+  <ul class="dl">
+    <li>A connected Ethereum wallet</li>
+    <li>USDC on Ethereum mainnet</li>
+    <li>A small amount of ETH for gas fees (≈ $2–5 per transaction)</li>
+  </ul>
+
+  <h2>How to deposit</h2>
+  <ol class="dl">
+    <li>Click <strong>Deposit</strong> in the account panel (top-right)</li>
+    <li>Enter the USDC amount</li>
+    <li>Click <strong>Approve</strong> — one-time authorisation for the margin contract</li>
+    <li>Click <strong>Deposit</strong> — sends USDC on-chain</li>
+    <li>Wait ~12 seconds for Ethereum confirmation</li>
+    <li>Available balance updates immediately</li>
+  </ol>
+
+  <h2>Balance types</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Type</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td>total_balance</td><td>All USDC in your Predix account</td></tr>
+        <tr><td>available_balance</td><td>USDC not locked — ready to trade or withdraw</td></tr>
+        <tr><td>locked_margin</td><td>USDC reserved as collateral for open positions</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Withdrawing</h2>
+  <p>Withdrawals require an EIP-712 wallet signature (no gas) and an on-chain confirmation transaction. Only <strong>available balance</strong> can be withdrawn — close or reduce positions to free locked margin first.</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Limit</th><th>Amount</th></tr></thead>
+      <tbody>
+        <tr><td>min_deposit</td><td>10 USDC</td></tr>
+        <tr><td>max_deposit</td><td>No limit</td></tr>
+        <tr><td>min_withdrawal</td><td>10 USDC</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- U: FIRST TRADE -->
+<div class="page" id="page-u-first-trade">
+  <div class="bc">User Docs <span>/</span> Getting Started <span>/</span> <span class="cur">Your First Trade</span></div>
+  <div class="eyebrow">Getting Started</div>
+  <h1>Your First Trade</h1>
+  <div class="px-sep"><i></i><i></i><i></i></div>
+  <div class="lead">A step-by-step walkthrough of placing your first leveraged prediction on Predix.</div>
+
+  <h2>Prerequisites</h2>
+  <ul class="dl">
+    <li>Wallet connected — <a onclick="show('u','u-connect')">Connect Wallet guide</a></li>
+    <li>USDC deposited — <a onclick="show('u','u-fund')">Fund Account guide</a></li>
+    <li>Risk Disclosure read — <a onclick="show('u','u-risk')">Risk Disclosure</a></li>
+  </ul>
+
+  <h2>Step 1 — Choose a market</h2>
+  <p>Browse active markets from the home screen. Each market displays the question, current YES price (implied probability), closing date, and 24h volume. Click any market to open its trading view.</p>
+
+  <h2>Step 2 — Choose your side</h2>
+  <p><strong>YES</strong> — You profit if the event happens.<br><strong>NO</strong> — You profit if the event does not happen.</p>
+
+  <h2>Step 3 — Configure your order</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Field</th><th>Options</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>order_type</td><td>limit / market</td><td>Limit = maker fee. Market = taker fee.</td></tr>
+        <tr><td>price</td><td>0.01 – 0.99</td><td>Implied probability. Limit orders only.</td></tr>
+        <tr><td>size</td><td>Min 10 USDC</td><td>Notional exposure, not margin deposited.</td></tr>
+        <tr><td>leverage</td><td>1× – 10×</td><td>Margin = size ÷ leverage.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Worked example</h2>
+  <pre><div class="pre-bar"><span class="pre-lang">scenario</span></div><code>Market:   "Will BTC exceed $100,000 by end of Q2 2025?"
+Side:     YES
+Price:    0.72  (72% implied probability)
+Size:     100 USDC notional
+Leverage: 5×
+
+Margin required:     100 ÷ 5 = 20.00 USDC
+Maintenance margin:  100 × 5% = 5.00 USDC
+Liquidation price:   0.72 − 0.15 = 0.57
+
+If YES resolves:  PnL = (1.00 − 0.72) × 100 = +28 USDC (+140% on margin)
+If NO resolves:   Position liquidated before 0.00 is reached</code></pre>
+
+  <h2>Step 4 — Submit</h2>
+  <p>Click <strong>Submit Order</strong>. Your wallet will request an EIP-712 signature — no gas fee for order submission. The order enters the matching engine immediately.</p>
+
+  <h2>Step 5 — Monitor</h2>
+  <p>Open positions appear in the <strong>Positions</strong> tab with live PnL, margin ratio, and liquidation price. Enable push notifications to receive liquidation warnings before they execute.</p>
+</div>
+
+<!-- U: FEES -->
+<div class="page" id="page-u-fees">
+  <div class="bc">User Docs <span>/</span> Getting Started <span>/</span> <span class="cur">Fees</span></div>
+  <div class="eyebrow">Getting Started</div>
+  <h1>Fees Explained</h1>
+  <div class="px-sep"><i></i><i></i><i></i></div>
+  <div class="lead">Predix charges a single trading fee on filled orders. No funding rates, no withdrawal fees, no hidden charges.</div>
+
+  <h2>Fee schedule</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Order type</th><th>Rate</th><th>Applied to</th></tr></thead>
+      <tbody>
+        <tr><td>maker</td><td>0.05%</td><td>Notional value of filled order</td></tr>
+        <tr><td>taker</td><td>0.10%</td><td>Notional value of filled order</td></tr>
+        <tr><td>liquidation</td><td>1.00%</td><td>Notional value of liquidated position</td></tr>
+        <tr><td>withdrawal</td><td>0.00%</td><td>No fee (ETH gas only)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout tip">
+    <div class="callout-ico">▸</div>
+    <div class="callout-body"><strong>Fees apply to notional, not margin.</strong> At 5× leverage, a 100 USDC notional order uses 20 USDC margin but the fee is calculated on 100 USDC. Factor this into your position sizing.</div>
+  </div>
+
+  <h2>How fees flow</h2>
+  <ul class="dl">
+    <li><strong>50%</strong> — Weekly $PREDX buyback and burn (deflationary pressure)</li>
+    <li><strong>25%</strong> — Protocol development and operations</li>
+    <li><strong>15%</strong> — Market insurance fund</li>
+    <li><strong>10%</strong> — Staker revenue distribution</li>
+  </ul>
+</div>
+
+<!-- U: YES/NO -->
+<div class="page" id="page-u-yesno">
+  <div class="bc">User Docs <span>/</span> How Trading Works <span>/</span> <span class="cur">YES / NO Positions</span></div>
+  <div class="eyebrow">How Trading Works</div>
+  <h1>YES / NO Positions</h1>
+  <div class="px-sep"><i></i><i></i><i></i></div>
+  <div class="lead">Every Predix market resolves to YES or NO. Your position represents a leveraged bet on which outcome occurs — or you can exit before resolution to lock in a profit or cut a loss.</div>
+
+  <h2>Price as probability</h2>
+  <p>Market prices are expressed as probabilities between <code>0.01</code> and <code>0.99</code>. A YES price of <code>0.72</code> means the market implies a 72% chance the event will happen. YES and NO prices always sum to approximately 1.00 (minus the spread).</p>
+
+  <h2>Resolution payouts</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>You hold</th><th>Outcome</th><th>Settlement price</th><th>PnL</th></tr></thead>
+      <tbody>
+        <tr><td>YES @ 0.72</td><td>YES (happens)</td><td>1.00</td><td>+0.28 per USDC notional</td></tr>
+        <tr><td>YES @ 0.72</td><td>NO (doesn't happen)</td><td>0.00</td><td>−0.72 per USDC notional</td></tr>
+        <tr><td>NO @ 0.28</td><td>NO (doesn't happen)</td><td>1.00</td><td>+0.72 per USDC notional</td></tr>
+        <tr><td>NO @ 0.28</td><td>YES (happens)</td><td>0.00</td><td>−0.28 per USDC notional</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>PnL formula</h2>
+  <pre><div class="pre-bar"><span class="pre-lang">formula</span></div><code>PnL = (exit_price − entry_price) × notional
+
+YES long:  profit when price rises
+NO long:   profit when price falls
+
+With leverage:
+Margin PnL = PnL / initial_margin × 100%</code></pre>
+
+  <h2>Closing before resolution</h2>
+  <p>You are not required to hold until resolution. Sell your YES position at any time by placing an opposing order. If you bought YES at 0.60 and the price is now 0.78, selling YES at 0.78 locks in a <code>0.18 × notional</code> gain before the event resolves.</p>
+</div>
+
+<!-- U: LEVERAGE -->
+<div class="page" id="page-u-leverage">
+  <div class="bc">User Docs <span>/</span> How Trading Works <span>/</span> <span class="cur">Understanding Leverage</span></div>
+  <div class="eyebrow">How Trading Works</div>
+  <h1>Understanding Leverage</h1>
+  <div class="px-sep"><i></i><i></i><i></i></div>
+  <div class="lead">Leverage allows you to control a larger notional position with less capital. Predix supports 1× to 10× leverage on every market. Leverage amplifies both gains and losses in proportion to your margin.</div>
+
+  <h2>How it works</h2>
+  <pre><div class="pre-bar"><span class="pre-lang">formula</span></div><code>initial_margin   = notional ÷ leverage
+maintenance_margin = notional × 0.05
+liquidation_price  = entry_price − (initial_margin − maintenance_margin) ÷ notional</code></pre>
+
+  <h2>Leverage comparison</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Leverage</th><th>Notional</th><th>Margin</th><th>Loss from −10% price move</th><th>% of margin lost</th></tr></thead>
+      <tbody>
+        <tr><td>1×</td><td>100 USDC</td><td>100 USDC</td><td>−10 USDC</td><td>−10%</td></tr>
+        <tr><td>2×</td><td>100 USDC</td><td>50 USDC</td><td>−10 USDC</td><td>−20%</td></tr>
+        <tr><td>5×</td><td>100 USDC</td><td>20 USDC</td><td>−10 USDC</td><td>−50%</td></tr>
+        <tr><td>10×</td><td>100 USDC</td><td>10 USDC</td><td>−10 USDC</td><td>−100%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout danger">
+    <div class="callout-ico">!</div>
+    <div class="callout-body"><strong>10× leverage = very small liquidation buffer.</strong> At 10×, a ~4.5% adverse price move triggers liquidation. Use maximum leverage only on short-duration, high-conviction positions you can actively monitor.</div>
+  </div>
+
+  <h2>Choosing leverage</h2>
+  <ul class="dl">
+    <li><strong>Market volatility</strong> — More volatile markets need more breathing room. Use lower leverage.</li>
+    <li><strong>Time to resolution</strong> — Long-dated markets have time for large adverse swings. Prefer 1×–3×.</li>
+    <li><strong>Your conviction</strong> — High conviction warrants higher leverage only if combined with active monitoring.</li>
+    <li><strong>Available balance</strong> — Keep a reserve balance to add margin if a position moves against you.</li>
+  </ul>
+</div>
+
+<!-- U: ORDERS -->
+<div class="page" id="page-u-orders">
+  <div class="bc">User Docs <span>/</span> How Trading Works <span>/</span> <span class="cur">Order Types</span></div>
+  <div class="eyebrow">How Trading Works</div>
+  <h1>Order Types</h1>
+  <div class="px-sep"><i></i><i></i><i></i></div>
+  <div class="lead">Predix supports limit and market orders. Order type determines both your fill price certainty and your fee tier.</div>
+
+  <h2>Limit orders</h2>
+  <p>Specify the exact probability price you are willing to pay. Your order rests on the book until matched or cancelled. Earns the <strong>maker fee (0.05%)</strong>.</p>
+
+  <h3>Time-in-force options</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Option</th><th>Behaviour</th></tr></thead>
+      <tbody>
+        <tr><td>GTC</td><td>Good Till Cancelled — rests on book until filled or manually cancelled. Default.</td></tr>
+        <tr><td>IOC</td><td>Immediate or Cancel — fills available quantity immediately, cancels remainder.</td></tr>
+        <tr><td>FOK</td><td>Fill or Kill — must fill entire quantity immediately or the whole order cancels.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Market orders</h2>
+  <p>Fills immediately at the best available price. Use when speed matters more than price precision. Pays the <strong>taker fee (0.10%)</strong>. Risk of slippage in thin markets.</p>
+</div>
+
+<!-- U: MARGIN -->
+<div class="page" id="page-u-margin">
+  <div class="bc">User Docs <span>/</span> How Trading Works <span>/</span> <span class="cur">Margin & Collateral</span></div>
+  <div class="eyebrow">How Trading Works</div>
+  <h1>Margin & Collateral</h1>
+  <div class="px-sep"><i></i><i></i><i></i></div>
+  <div class="lead">Margin is the USDC you lock as collateral when opening a leveraged position. Predix uses an isolated margin model — each position maintains its own separate collateral pool.</div>
+
+  <h2>Isolated margin model</h2>
+  <p>Losses in one position cannot consume collateral from another. A liquidation event in Market A does not affect your open positions in Markets B, C, or D. This makes multi-position trading safer and more predictable.</p>
+
+  <h2>Margin definitions</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Term</th><th>Formula</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>initial_margin</td><td>notional ÷ leverage</td><td>Required to open the position</td></tr>
+        <tr><td>maintenance_margin</td><td>notional × 5%</td><td>Minimum to keep position open</td></tr>
+        <tr><td>margin_ratio</td><td>collateral ÷ notional</td><td>Monitored in real-time</td></tr>
+        <tr><td>liquidation_price</td><td>entry − (IM − MM) ÷ notional</td><td>Price that triggers auto-close</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Adding margin</h2>
+  <p>If your margin ratio is falling, add margin from the Positions tab → <strong>Add Margin</strong>. This raises your liquidation price and gives the position more room. No new on-chain transaction is required beyond signing the margin top-up request.</p>
+</div>
+
+<!-- U: LIQUIDATIONS -->
+<div class="page" id="page-u-liq">
+  <div class="bc">User Docs <span>/</span> How Trading Works <span>/</span> <span class="cur">Liquidations</span></div>
+  <div class="eyebrow">How Trading Works</div>
+  <h1>Liquidations</h1>
+  <div class="px-sep"><i></i><i></i><i></i></div>
+  <div class="lead">A position is liquidated when its margin ratio falls below the 5% maintenance threshold. Liquidation is automatic and enforced by an on-chain contract.</div>
+
+  <h2>Liquidation process</h2>
+  <ol class="dl">
+    <li>Risk engine monitors margin ratio on every price update</li>
+    <li>When margin ratio drops below 7%, a <strong>liquidation warning</strong> is issued (in-app alert + push notification)</li>
+    <li>You have approximately one Ethereum block (~12 seconds) to add margin</li>
+    <li>If margin is not added, the on-chain liquidation contract closes the full position at the best available order book price</li>
+    <li>A 1% liquidation fee is deducted from remaining collateral</li>
+    <li>Residual collateral (if any) is returned to your available balance</li>
+  </ol>
+
+  <div class="callout danger">
+    <div class="callout-ico">!</div>
+    <div class="callout-body"><strong>No partial liquidations.</strong> The entire position is closed when the maintenance margin threshold is breached. There is no partial deleveraging mechanism in the current protocol version.</div>
+  </div>
+
+  <h2>How to avoid liquidation</h2>
+  <ul class="dl">
+    <li>Enable push notifications for liquidation warnings</li>
+    <li>Keep a reserve of available balance to add margin quickly</li>
+    <li>Use lower leverage on markets you cannot monitor in real-time</li>
+    <li>Set manual price alerts to act before the liquidation threshold is reached</li>
+  </ul>
+</div>
+
+<!-- U: PnL -->
+<div class="page" id="page-u-pnl">
+  <div class="bc">User Docs <span>/</span> How Trading Works <span>/</span> <span class="cur">PnL Calculation</span></div>
+  <div class="eyebrow">How Trading Works</div>
+  <h1>PnL Calculation</h1>
+  <div class="px-sep"><i></i><i></i><i></i></div>
+  <div class="lead">Understand how your unrealised, realised, and settlement PnL are calculated across different position types and scenarios.</div>
+
+  <h2>Unrealised PnL</h2>
+  <pre><div class="pre-bar"><span class="pre-lang">formula</span></div><code>Unrealised PnL (YES long) = (mark_price − entry_price) × notional
+Unrealised PnL (NO long)  = (entry_price − mark_price) × notional
+
+mark_price = midpoint of current order book (best bid + best ask) ÷ 2</code></pre>
+
+  <h2>Realised PnL</h2>
+  <pre><div class="pre-bar"><span class="pre-lang">formula</span></div><code>Realised PnL = (exit_fill_price − entry_price) × notional − trading_fees</code></pre>
+
+  <h2>Settlement PnL</h2>
+  <pre><div class="pre-bar"><span class="pre-lang">formula</span></div><code>If outcome = YES:
+  YES position: PnL = (1.00 − entry_price) × notional
+  NO position:  PnL = (0.00 − entry_price) × notional  [loss, capped at margin]
+
+If outcome = NO:
+  YES position: PnL = (0.00 − entry_price) × notional  [loss, capped at margin]
+  NO position:  PnL = (1.00 − entry_price) × notional</code></pre>
+
+  <h2>Example</h2>
+  <pre><div class="pre-bar"><span class="pre-lang">scenario</span></div><code>Entry:    YES @ 0.60, 200 USDC notional, 4× leverage
+Margin:   200 ÷ 4 = 50 USDC
+
+Exit @ 0.80 (before resolution):
+  PnL     = (0.80 − 0.60) × 200 = +40 USDC
+  Fees    = 200 × 0.10% = −0.20 USDC
+  Net PnL = +39.80 USDC (+79.6% on 50 USDC margin)
+
+Settlement = YES (price → 1.00):
+  PnL = (1.00 − 0.60) × 200 = +80 USDC (+160% on margin)</code></pre>
+</div>
+
+<!-- U: MARKET CATEGORIES -->
+<div class="page" id="page-u-cats">
+  <div class="bc">User Docs <span>/</span> Markets <span>/</span> <span class="cur">Market Categories</span></div>
+  <div class="eyebrow">Markets & Events</div>
+  <h1>Market Categories</h1>
+  <div class="px-sep"><i></i><i></i><i></i></div>
+  <div class="lead">Predix supports five market categories, each with distinct oracle infrastructure and resolution logic.</div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Category</th><th>Examples</th><th>Oracle</th><th>Typical duration</th></tr></thead>
+      <tbody>
+        <tr><td>crypto</td><td>BTC above $100k by Q2, ETH/BTC ratio, protocol TVL</td><td>Pyth Network</td><td>Days – months</td></tr>
+        <tr><td>sports</td><td>Match winners, tournament outcomes, player stats</td><td>Chainlink Any API</td><td>Hours – days</td></tr>
+        <tr><td>politics</td><td>Election outcomes, regulatory rulings, policy decisions</td><td>Chainlink Any API</td><td>Weeks – months</td></tr>
+        <tr><td>macro</td><td>Fed rate decisions, CPI prints, GDP data releases</td><td>Chainlink Any API</td><td>Days – weeks</td></tr>
+        <tr><td>entertainment</td><td>Award show winners, social phenomena, cultural events</td><td>Chainlink Any API</td><td>Days – weeks</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Market lifecycle</h2>
+  <ol class="dl">
+    <li><strong>Active</strong> — Market accepts new orders. Trading is live.</li>
+    <li><strong>Closed</strong> — No new orders accepted. Existing positions remain open pending resolution.</li>
+    <li><strong>Resolving</strong> — Oracle data is being confirmed. No new orders.</li>
+    <li><strong>Resolved</strong> — Outcome confirmed. Settlement executed on-chain. Payouts distributed.</li>
+    <li><strong>Disputed</strong> — Outcome challenged. Escalated to UMA Optimistic Oracle for arbitration.</li>
+  </ol>
+</div>
+
+<!-- U: RESOLUTION -->
+<div class="page" id="page-u-resolution">
+  <div class="bc">User Docs <span>/</span> Markets <span>/</span> <span class="cur">Outcome Resolution</span></div>
+  <div class="eyebrow">Markets & Events</div>
+  <h1>Outcome Resolution</h1>
+  <div class="px-sep"><i></i><i></i><i></i></div>
+  <div class="lead">All market outcomes are resolved through a hybrid oracle system. Resolution is automated, on-chain, and permissionless once oracle data is confirmed.</div>
+
+  <h2>Resolution pipeline</h2>
+  <ol class="dl">
+    <li>Event occurs (match ends, price crosses threshold, data is published)</li>
+    <li>Primary oracle (Pyth or Chainlink) attests to the outcome on-chain</li>
+    <li>Resolution is written to the Settlement Contract — <code>MarketResolved</code> event emitted</li>
+    <li>Settlement contract distributes payouts: winning side receives 1.00, losing side receives 0.00</li>
+    <li>Trading fees from the market lifecycle are sent to the fee treasury</li>
+    <li>Settled USDC is credited to account balances — immediately available</li>
+  </ol>
+
+  <h2>Oracle assignment by category</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Category</th><th>Primary oracle</th><th>Fallback</th><th>Dispute</th></tr></thead>
+      <tbody>
+        <tr><td>crypto</td><td>Pyth Network</td><td>Chainlink</td><td>UMA DVM</td></tr>
+        <tr><td>sports</td><td>Chainlink Any API</td><td>Manual review</td><td>UMA DVM</td></tr>
+        <tr><td>politics</td><td>Chainlink Any API</td><td>Manual review</td><td>UMA DVM</td></tr>
+        <tr><td>macro</td><td>Chainlink Any API</td><td>Manual review</td><td>UMA DVM</td></tr>
+        <tr><td>entertainment</td><td>Chainlink Any API</td><td>Manual review</td><td>UMA DVM</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- U: DISPUTES -->
+<div class="page" id="page-u-disputes">
+  <div class="bc">User Docs <span>/</span> Markets <span>/</span> <span class="cur">Dispute Process</span></div>
+  <div class="eyebrow">Markets & Events</div>
+  <h1>Dispute Process</h1>
+  <div class="px-sep"><i></i><i></i><i></i></div>
+  <div class="lead">If a market resolution is contested, it is escalated to the UMA Optimistic Oracle for independent arbitration. All positions remain open during the dispute window.</div>
+
+  <h2>How to raise a dispute</h2>
+  <ol class="dl">
+    <li>Navigate to the resolved market</li>
+    <li>Click <strong>Dispute Outcome</strong> within the dispute window (typically 24–48 hours post-resolution)</li>
+    <li>Post a bond in UMA tokens (returned if your dispute is upheld)</li>
+    <li>Provide evidence supporting the correct outcome</li>
+    <li>UMA Data Verification Mechanism (DVM) voters adjudicate the dispute</li>
+    <li>If upheld, the market outcome is corrected and settlement is re-executed</li>
+  </ol>
+
+  <div class="callout note">
+    <div class="callout-ico">ℹ</div>
+    <div class="callout-body"><strong>Resolution latency</strong> Uncontested resolutions settle within one Ethereum block. Disputed resolutions via UMA DVM may take up to 48 hours depending on the configured liveness period.</div>
+  </div>
+</div>
+
+<!-- U: TOKEN -->
+<div class="page" id="page-u-token">
+  <div class="bc">User Docs <span>/</span> $PREDX Token <span>/</span> <span class="cur">Token Overview</span></div>
+  <div class="eyebrow">$PREDX Token</div>
+  <h1>$PREDX Token Overview</h1>
+  <div class="px-sep"><i></i><i></i><i></i></div>
+  <div class="lead">$PREDX is the native token of the Predix protocol. It is deflationary by design, with 50% of all trading fees permanently burned each week. Holders can stake for revenue share, points multipliers, and governance rights.</div>
+
+  <h2>Token specification</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Property</th><th>Value</th></tr></thead>
+      <tbody>
+        <tr><td>ticker</td><td>PREDX</td></tr>
+        <tr><td>standard</td><td>ERC-20</td></tr>
+        <tr><td>chain</td><td>Ethereum</td></tr>
+        <tr><td>max_supply</td><td>1,000,000,000 PREDX</td></tr>
+        <tr><td>mintable</td><td>No — supply is fixed at deployment</td></tr>
+        <tr><td>burn_mechanism</td><td>Weekly buyback-and-burn from 50% of protocol fees</td></tr>
+        <tr><td>decimals</td><td>18</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Token utility</h2>
+  <ul class="dl">
+    <li><strong>Revenue share</strong> — Stakers earn a proportional share of protocol fee revenue in USDC</li>
+    <li><strong>Points multiplier</strong> — Staking boosts XP earned in the Season reward system (up to 2×)</li>
+    <li><strong>Governance</strong> — Vote on protocol parameters including leverage caps, fee tiers, and market categories</li>
+    <li><strong>Deflationary sink</strong> — Weekly buyback-and-burn creates supply reduction proportional to trading volume</li>
+  </ul>
+</div>
+
+<!-- U: FLYWHEEL -->
+<div class="page" id="page-u-flywheel">
+  <div class="bc">User Docs <span>/</span> $PREDX Token <span>/</span> <span class="cur">Revenue Flywheel</span></div>
+  <div class="eyebrow">$PREDX Token</div>
+  <h1>Revenue Flywheel & Buyback</h1>
+  <div class="px-sep"><i></i><i></i><i></i></div>
+  <div class="lead">The Predix revenue flywheel creates a direct feedback loop between trading volume and $PREDX value. More trading → more fees → more buyback and burn → reduced supply → increased token value → more traders attracted.</div>
+
+  <h2>The flywheel mechanism</h2>
+  <pre><div class="pre-bar"><span class="pre-lang">flywheel</span></div><code>Trading volume
+    ↓
+Trading fees collected (0.05% maker / 0.10% taker)
+    ↓
+50% of fees → Weekly PREDX buyback on open market
+    ↓
+Bought PREDX sent to burn address (permanent supply reduction)
+    ↓
+Circulating supply decreases
+    ↓
+Increased scarcity → supports token price
+    ↓
+Higher token value attracts more participants
+    ↓
+Trading volume grows → cycle repeats</code></pre>
+
+  <h2>Fee allocation breakdown</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Allocation</th><th>Percentage</th><th>Destination</th></tr></thead>
+      <tbody>
+        <tr><td>buyback_burn</td><td>50%</td><td>Weekly PREDX purchase → permanent burn</td></tr>
+        <tr><td>operations</td><td>25%</td><td>Protocol development and infrastructure</td></tr>
+        <tr><td>insurance</td><td>15%</td><td>Market insurance fund for edge-case settlements</td></tr>
+        <tr><td>stakers</td><td>10%</td><td>Direct USDC distribution to staked holders</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Buyback schedule</h2>
+  <p>Buybacks execute every Monday at 00:00 UTC using accumulated fees from the prior 7-day period. The buyback transaction is executed on-chain through the fee treasury contract, and the burn is verifiable on Etherscan via the <code>TokensBurned</code> event on the $PREDX contract.</p>
+</div>
+
+<!-- U: STAKING -->
+<div class="page" id="page-u-staking">
+  <div class="bc">User Docs <span>/</span> $PREDX Token <span>/</span> <span class="cur">Staking Guide</span></div>
+  <div class="eyebrow">$PREDX Token</div>
+  <h1>Staking Guide</h1>
+  <div class="px-sep"><i></i><i></i><i></i></div>
+  <div class="lead">Stake $PREDX to earn USDC revenue share, boost your Season XP, and unlock governance voting rights. Staking is non-custodial — your tokens are held in the audited staking contract.</div>
+
+  <h2>Staking tiers</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Tier</th><th>Min stake</th><th>Revenue weight</th><th>XP multiplier</th></tr></thead>
+      <tbody>
+        <tr><td>Bronze</td><td>1,000 PREDX</td><td>1×</td><td>1.1×</td></tr>
+        <tr><td>Silver</td><td>10,000 PREDX</td><td>2×</td><td>1.3×</td></tr>
+        <tr><td>Gold</td><td>50,000 PREDX</td><td>5×</td><td>1.6×</td></tr>
+        <tr><td>Platinum</td><td>200,000 PREDX</td><td>12×</td><td>2.0×</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>How to stake</h2>
+  <ol class="dl">
+    <li>Hold $PREDX in your connected wallet</li>
+    <li>Navigate to <strong>Stake</strong> in the app</li>
+    <li>Enter the amount to stake and approve the ERC-20 spend</li>
+    <li>Confirm the staking transaction on-chain</li>
+    <li>Revenue share and XP multipliers activate immediately</li>
+  </ol>
+
+  <h2>Unstaking cooldown</h2>
+  <p>Unstaking initiates a <strong>7-day cooldown period</strong>. During this period, your tokens are locked and you continue to earn revenue share at a reduced rate. After 7 days, tokens are returned to your wallet.</p>
+
+  <div class="callout warn">
+    <div class="callout-ico">⚠</div>
+    <div class="callout-body"><strong>Cooldown is enforced on-chain.</strong> The 7-day cooldown cannot be bypassed or shortened. Plan your unstaking timing accordingly, particularly around Season end dates.</div>
+  </div>
+</div>
+
+<!-- U: GOVERNANCE -->
+<div class="page" id="page-u-governance">
+  <div class="bc">User Docs <span>/</span> $PREDX Token <span>/</span> <span class="cur">Governance</span></div>
+  <div class="eyebrow">$PREDX Token</div>
+  <h1>Governance</h1>
+  <div class="px-sep"><i></i><i></i><i></i></div>
+  <div class="lead">Staked $PREDX holders vote on protocol parameters via on-chain governance proposals. Voting weight is proportional to staked amount weighted by tier.</div>
+
+  <h2>Governable parameters</h2>
+  <ul class="dl">
+    <li>Maximum leverage cap (currently 10×)</li>
+    <li>Maker and taker fee tiers</li>
+    <li>Maintenance margin ratio (currently 5%)</li>
+    <li>Liquidation fee percentage (currently 1%)</li>
+    <li>New market category listings</li>
+    <li>Fee treasury allocation ratios</li>
+    <li>Staking tier thresholds and rewards</li>
+  </ul>
+
+  <h2>Proposal lifecycle</h2>
+  <ol class="dl">
+    <li><strong>Proposal</strong> — Any staker above 10,000 PREDX can submit a governance proposal</li>
+    <li><strong>Discussion</strong> — 3-day community discussion period on the governance forum</li>
+    <li><strong>Voting</strong> — 5-day on-chain voting window</li>
+    <li><strong>Timelock</strong> — 2-day timelock before execution (allows exit for disagreeing participants)</li>
+    <li><strong>Execution</strong> — Parameter change is applied to the protocol contract</li>
+  </ol>
+</div>
+
+<!-- U: ALLOCATION -->
+<div class="page" id="page-u-allocation">
+  <div class="bc">User Docs <span>/</span> $PREDX Token <span>/</span> <span class="cur">Token Allocation</span></div>
+  <div class="eyebrow">$PREDX Token</div>
+  <h1>Token Allocation & Vesting</h1>
+  <div class="px-sep"><i></i><i></i><i></i></div>
+  <div class="lead">Total supply is fixed at 1,000,000,000 PREDX. All allocations are subject to vesting schedules enforced by on-chain vesting contracts.</div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Allocation</th><th>Percentage</th><th>Tokens</th><th>Vesting</th></tr></thead>
+      <tbody>
+        <tr><td>Community & Ecosystem</td><td>35%</td><td>350,000,000</td><td>4-year linear, monthly unlock</td></tr>
+        <tr><td>Team & Advisors</td><td>20%</td><td>200,000,000</td><td>1-year cliff, 3-year linear</td></tr>
+        <tr><td>Investors</td><td>18%</td><td>180,000,000</td><td>6-month cliff, 2-year linear</td></tr>
+        <tr><td>Treasury</td><td>15%</td><td>150,000,000</td><td>DAO-governed, no forced schedule</td></tr>
+        <tr><td>Pre-sale</td><td>7%</td><td>70,000,000</td><td>3-month cliff, 12-month linear</td></tr>
+        <tr><td>Liquidity</td><td>5%</td><td>50,000,000</td><td>Unlocked at TGE</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout note">
+    <div class="callout-ico">ℹ</div>
+    <div class="callout-body"><strong>Pre-sale participants</strong> receive an additional <strong>boosted XP multiplier in Season 1</strong> as an early adopter benefit. This applies regardless of whether pre-sale tokens are staked or held.</div>
+  </div>
+</div>
+
+<!-- U: SEASONS -->
+<div class="page" id="page-u-seasons">
+  <div class="bc">User Docs <span>/</span> Seasons & Rewards <span>/</span> <span class="cur">Season System</span></div>
+  <div class="eyebrow">Seasons & Rewards</div>
+  <h1>Season System</h1>
+  <div class="px-sep"><i></i><i></i><i></i></div>
+  <div class="lead">Predix runs ongoing trading seasons (Season 1, Season 2, …). Each season has a fixed duration, a points leaderboard, and a reward pool. Points earned in one season do not carry over to the next.</div>
+
+  <h2>Season structure</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Component</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td>duration</td><td>Approximately 90 days per season</td></tr>
+        <tr><td>points</td><td>XP earned through trading activity, referrals, and staking</td></tr>
+        <tr><td>leaderboard</td><td>Real-time ranking by XP accumulated in the current season</td></tr>
+        <tr><td>reward_pool</td><td>$PREDX tokens allocated to top leaderboard finishers at season end</td></tr>
+        <tr><td>reset</td><td>Points and leaderboard reset at the start of each new season</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Season 1 — Early adopter benefits</h2>
+  <ul class="dl">
+    <li>Pre-sale participants receive a permanent <strong>1.5× XP boost</strong> for the entire Season 1 duration</li>
+    <li>Testnet activity before mainnet launch is eligible for retroactive XP allocation</li>
+    <li>Season 1 reward pool is the largest of any season — allocated to reward early community growth</li>
+  </ul>
+</div>
+
+<!-- U: XP -->
+<div class="page" id="page-u-xp">
+  <div class="bc">User Docs <span>/</span> Seasons & Rewards <span>/</span> <span class="cur">Earn XP & Points</span></div>
+  <div class="eyebrow">Seasons & Rewards</div>
+  <h1>Earn XP & Points</h1>
+  <div class="px-sep"><i></i><i></i><i></i></div>
+  <div class="lead">XP is earned through trading volume, referrals, and staking activity. Your staking tier applies a multiplier to all XP earned during the season.</div>
+
+  <h2>XP sources</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Activity</th><th>XP rate</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Trading volume</td><td>1 XP per 1 USDC notional traded</td><td>Both sides of a trade count</td></tr>
+        <tr><td>Winning positions</td><td>2× XP bonus on volume for winning trades</td><td>Encourages skilled prediction</td></tr>
+        <tr><td>Referral (direct)</td><td>10% of referee's XP</td><td>Earned for life of referee activity</td></tr>
+        <tr><td>Referral (tier-2)</td><td>5% of tier-2 referee's XP</td><td>Multi-tier referral system</td></tr>
+        <tr><td>Staking</td><td>500 XP per day per 10,000 PREDX staked</td><td>Linear with staked amount</td></tr>
+        <tr><td>Daily login</td><td>50 XP</td><td>7-day streak bonus: 500 XP</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Multipliers</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Source</th><th>Multiplier</th><th>Stacks?</th></tr></thead>
+      <tbody>
+        <tr><td>Bronze staking tier</td><td>1.1×</td><td>Yes</td></tr>
+        <tr><td>Silver staking tier</td><td>1.3×</td><td>Yes</td></tr>
+        <tr><td>Gold staking tier</td><td>1.6×</td><td>Yes</td></tr>
+        <tr><td>Platinum staking tier</td><td>2.0×</td><td>Yes</td></tr>
+        <tr><td>Pre-sale bonus (Season 1)</td><td>1.5×</td><td>Yes</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Multipliers are applied multiplicatively. A Platinum staker who participated in the pre-sale earns <code>2.0 × 1.5 = 3.0×</code> total XP on all activities during Season 1.</p>
+</div>
+
+<!-- U: LEADERBOARD -->
+<div class="page" id="page-u-leaderboard">
+  <div class="bc">User Docs <span>/</span> Seasons & Rewards <span>/</span> <span class="cur">Leaderboard</span></div>
+  <div class="eyebrow">Seasons & Rewards</div>
+  <h1>Leaderboard & Achievements</h1>
+  <div class="px-sep"><i></i><i></i><i></i></div>
+  <div class="lead">The season leaderboard ranks all active participants by total XP earned. Final standings at season close determine reward pool distribution.</div>
+
+  <h2>Reward distribution</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Rank</th><th>Share of pool</th></tr></thead>
+      <tbody>
+        <tr><td>Rank 1</td><td>10%</td></tr>
+        <tr><td>Rank 2</td><td>7%</td></tr>
+        <tr><td>Rank 3</td><td>5%</td></tr>
+        <tr><td>Rank 4–10</td><td>3% each (21% total)</td></tr>
+        <tr><td>Rank 11–50</td><td>1% each (40% total)</td></tr>
+        <tr><td>Rank 51–100</td><td>0.34% each (17% total)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Achievements</h2>
+  <p>Achievements are one-time milestones that grant bonus XP and cosmetic badges on your profile.</p>
+  <ul class="dl">
+    <li><strong>First Blood</strong> — Place your first trade (+100 XP)</li>
+    <li><strong>Volume Milestone</strong> — Reach 10k / 100k / 1M USDC traded (+500 / +2,000 / +10,000 XP)</li>
+    <li><strong>Oracle</strong> — Correctly predict 10 markets in a row (+1,000 XP)</li>
+    <li><strong>Network</strong> — Refer 10 / 50 / 100 active traders (+500 / +2,000 / +5,000 XP)</li>
+    <li><strong>Diamond Hands</strong> — Hold a position open for 30+ days (+200 XP)</li>
+  </ul>
+</div>
+
+<!-- U: REFERRAL -->
+<div class="page" id="page-u-referral">
+  <div class="bc">User Docs <span>/</span> Seasons & Rewards <span>/</span> <span class="cur">Referral Program</span></div>
+  <div class="eyebrow">Seasons & Rewards</div>
+  <h1>Referral Program</h1>
+  <div class="px-sep"><i></i><i></i><i></i></div>
+  <div class="lead">Earn XP on every trade made by traders you refer, across two tiers. Referral XP is earned for the lifetime of your referee's activity — not just the first trade.</div>
+
+  <h2>Referral rates</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Tier</th><th>Relationship</th><th>XP bonus</th></tr></thead>
+      <tbody>
+        <tr><td>Tier 1 (direct)</td><td>You refer User A directly</td><td>10% of User A's XP, forever</td></tr>
+        <tr><td>Tier 2 (indirect)</td><td>User A refers User B</td><td>5% of User B's XP, forever</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>How to refer</h2>
+  <ol class="dl">
+    <li>Go to <strong>Profile → Referrals</strong> in the app</li>
+    <li>Copy your unique referral link or code</li>
+    <li>Share the link with potential traders</li>
+    <li>When they sign up and trade, you automatically earn 10% of their XP</li>
+    <li>If they refer others, you earn 5% of those traders' XP as well</li>
+  </ol>
+
+  <div class="callout tip">
+    <div class="callout-ico">▸</div>
+    <div class="callout-body"><strong>Referral XP is multiplied by your staking tier.</strong> A Platinum staker earns 2× on their own XP and their referral-derived XP. The most effective Predix participants combine active trading, high-tier staking, and a broad referral network.</div>
+  </div>
+</div>
+
+<!-- U: RISK -->
+<div class="page" id="page-u-risk">
+  <div class="bc">User Docs <span>/</span> Safety & Legal <span>/</span> <span class="cur">Risk Disclosure</span></div>
+  <div class="eyebrow">Safety & Legal</div>
+  <h1>Risk Disclosure</h1>
+  <div class="px-sep"><i></i><i></i><i></i></div>
+
+  <div class="callout danger">
+    <div class="callout-ico">!</div>
+    <div class="callout-body"><strong>High risk activity.</strong> Trading leveraged prediction markets involves a substantial risk of loss, including the total loss of your deposited margin. Do not trade with funds you cannot afford to lose. This disclosure does not constitute financial, legal, or investment advice.</div>
+  </div>
+
+  <h2>Leverage risk</h2>
+  <p>Leverage amplifies both potential gains and potential losses. At 10× leverage, a 10% adverse move in implied probability results in a 100% loss of your margin. Positions can be liquidated rapidly during volatile market conditions.</p>
+
+  <h2>Liquidation risk</h2>
+  <p>Predix uses automated, on-chain liquidation. When your margin ratio falls below the maintenance threshold, your position is closed by a smart contract with no human intervention. There are no partial liquidations — your entire position is closed. Depending on market conditions at the time of liquidation, you may receive less or no residual collateral.</p>
+
+  <h2>Oracle and resolution risk</h2>
+  <p>Market outcomes depend on external oracle data sources (Pyth Network, Chainlink). Oracle failures, data delays, or manipulation could affect the timing or accuracy of settlement. While the UMA dispute system provides a final backstop, it is not instantaneous.</p>
+
+  <h2>Smart contract risk</h2>
+  <p>Predix smart contracts have been audited, but no audit eliminates all risk. Bugs or vulnerabilities in the protocol could result in loss of funds. The protocol includes an emergency pause mechanism for critical vulnerabilities.</p>
+
+  <h2>Regulatory risk</h2>
+  <p>Prediction markets and leveraged trading instruments are subject to evolving regulatory frameworks globally. Predix may be required to restrict access in certain jurisdictions. Check the <a onclick="show('u','u-regions')">Supported Regions</a> page before trading.</p>
+
+  <h2>Market liquidity risk</h2>
+  <p>Some markets may have limited liquidity, resulting in wide spreads, significant slippage on market orders, or difficulty closing positions at desired prices.</p>
+</div>
+
+<!-- U: REGIONS -->
+<div class="page" id="page-u-regions">
+  <div class="bc">User Docs <span>/</span> Safety & Legal <span>/</span> <span class="cur">Supported Regions</span></div>
+  <div class="eyebrow">Safety & Legal</div>
+  <h1>Supported Regions</h1>
+  <div class="px-sep"><i></i><i></i><i></i></div>
+  <div class="lead">Predix is accessible globally subject to applicable local laws. Certain jurisdictions are restricted at the protocol and interface level.</div>
+
+  <div class="callout warn">
+    <div class="callout-ico">⚠</div>
+    <div class="callout-body"><strong>Restricted jurisdictions.</strong> Users from the United States, Canada, and certain other jurisdictions are not permitted to use Predix. By connecting a wallet, you confirm you are not a resident of a restricted jurisdiction. Full list available in the Terms of Service.</div>
+  </div>
+
+  <h2>Your responsibility</h2>
+  <p>It is your responsibility to determine whether accessing and using Predix is legal in your jurisdiction. Predix does not provide legal advice. If you are unsure whether you are permitted to use the platform, consult a legal professional in your jurisdiction before depositing funds.</p>
+</div>
+
+<!-- U: FAQ -->
+<div class="page" id="page-u-faq">
+  <div class="bc">User Docs <span>/</span> Safety & Legal <span>/</span> <span class="cur">FAQ</span></div>
+  <div class="eyebrow">Safety & Legal</div>
+  <h1>Frequently Asked Questions</h1>
+  <div class="px-sep"><i></i><i></i><i></i></div>
+
+  <h3>What is the minimum trade size?</h3>
+  <p>The minimum order notional is 10 USDC. At 10× leverage, this requires a minimum margin of 1 USDC.</p>
+
+  <h3>Can I trade without leverage?</h3>
+  <p>Yes. Select 1× leverage to open an unleveraged position. The full notional amount will be required as margin.</p>
+
+  <h3>What happens to my position if a market is cancelled?</h3>
+  <p>If a market is cancelled before resolution (e.g. due to the underlying event not occurring or being deemed unresolvable), all open positions are settled at their entry price — meaning no gain or loss. Trading fees are refunded.</p>
+
+  <h3>How long does a withdrawal take?</h3>
+  <p>Withdrawals require one Ethereum transaction. Under normal network conditions, USDC arrives in your wallet within 12–30 seconds after the transaction confirms.</p>
+
+  <h3>Is there a mobile app?</h3>
+  <p>Yes. Predix is available as a native mobile experience and as a Telegram Mini-App via @PredixBot. Full trading, account management, and notifications are supported on mobile.</p>
+
+  <h3>Do I need KYC to trade?</h3>
+  <p>Predix does not require KYC for standard trading. However, certain jurisdictions may require additional verification. Check the Supported Regions page for your location.</p>
+
+  <h3>What is the Season XP used for?</h3>
+  <p>Season XP determines your leaderboard rank, which in turn determines your share of the season reward pool ($PREDX tokens). XP does not have monetary value outside the season reward distribution.</p>
+
+  <h3>Can I lose more than my deposited margin?</h3>
+  <p>No. Maximum loss is capped at your deposited margin for each position. Predix uses isolated margin — losses in one position cannot exceed that position's margin.</p>
+</div>
+
+<!-- U: ROADMAP -->
+<div class="page" id="page-u-roadmap">
+  <div class="bc">User Docs <span>/</span> Safety & Legal <span>/</span> <span class="cur">Roadmap</span></div>
+  <div class="eyebrow">Safety & Legal</div>
+  <h1>Roadmap</h1>
+  <div class="px-sep"><i></i><i></i><i></i></div>
+  <div class="lead">The Predix public roadmap. Subject to change based on protocol development progress and community governance decisions.</div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Phase</th><th>Status</th><th>Deliverables</th></tr></thead>
+      <tbody>
+        <tr><td>Testnet Launch</td><td><span class="badge badge-live">Live</span></td><td>CLOB engine, margin system, oracle integration, SDK v1</td></tr>
+        <tr><td>Pre-sale</td><td><span class="badge badge-live">Live</span></td><td>$PREDX token sale, early adopter XP boost, Season 1 preview</td></tr>
+        <tr><td>Mainnet Alpha</td><td><span class="badge badge-soon">Q2 2026</span></td><td>Mainnet deployment, 5 initial markets, Season 1 launch</td></tr>
+        <tr><td>Season 1</td><td><span class="badge badge-soon">Q2 2026</span></td><td>Full leaderboard, referral system, staking rewards live</td></tr>
+        <tr><td>Mobile App</td><td><span class="badge badge-soon">Q3 2026</span></td><td>iOS and Android native apps, Telegram Mini-App v1</td></tr>
+        <tr><td>Governance v1</td><td><span class="badge badge-soon">Q3 2026</span></td><td>On-chain voting, parameter governance proposals</td></tr>
+        <tr><td>Season 2</td><td><span class="badge badge-soon">Q4 2026</span></td><td>New market categories, enhanced reward structure</td></tr>
+        <tr><td>Protocol v2</td><td><span class="badge badge-soon">2027</span></td><td>Cross-margin mode, portfolio margin, institutional API</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+</div><!-- /panel-u -->
+
+<!-- ╔══════════════════════════════════════════════════════╗ -->
+<!-- ║  DEV DOCS PANEL                                      ║ -->
+<!-- ╚══════════════════════════════════════════════════════╝ -->
+<div class="doc-panel" id="panel-d">
+
+<!-- D: OVERVIEW -->
+<div class="page active" id="page-d-overview">
+  <div class="bc">Dev Docs <span>/</span> <span class="cur">Overview</span></div>
+  <div class="eyebrow">Introduction</div>
+  <h1>Developer Overview</h1>
+  <div class="px-sep"><i></i><i></i><i></i></div>
+  <div class="lead">Predix is the first high-leverage prediction market protocol on Ethereum. This reference covers REST and WebSocket APIs, smart contract interfaces, SDKs, and core engine architecture.</div>
+
+  <h2>What you can build</h2>
+  <div class="card-grid">
+    <div class="card"><div class="card-ico">⚡</div><div class="card-title">Trading Bots & Market Makers</div><div class="card-desc">Real-time order book data via WebSocket. Submit and manage orders programmatically through REST.</div></div>
+    <div class="card"><div class="card-ico">🔗</div><div class="card-title">On-chain Integrations</div><div class="card-desc">Interact directly with CLOB, margin, and settlement contracts. Protocol composability and vault strategies.</div></div>
+    <div class="card"><div class="card-ico">📱</div><div class="card-title">Mobile & Telegram Apps</div><div class="card-desc">Full trading and account management via the Predix SDK for Telegram Mini-Apps and mobile.</div></div>
+    <div class="card"><div class="card-ico">📊</div><div class="card-title">Analytics & Data Pipelines</div><div class="card-desc">Historical trade data, market metadata, on-chain settlement events for research and dashboards.</div></div>
+  </div>
+
+  <h2>Base URLs</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Environment</th><th>REST Base</th><th>WebSocket</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>Mainnet</td><td><code>https://api.predix.io/v1</code></td><td><code>wss://ws.predix.io/v1</code></td><td><span class="badge badge-soon">Pending</span></td></tr>
+        <tr><td>Testnet (Sepolia)</td><td><code>https://testnet-api.predix.io/v1</code></td><td><code>wss://testnet-ws.predix.io/v1</code></td><td><span class="badge badge-live">Live</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Protocol summary</h2>
+  <ul class="dl">
+    <li><strong>Chain:</strong> Ethereum mainnet with EIP-4337 account abstraction support</li>
+    <li><strong>Order model:</strong> Continuous CLOB. No AMM. Price discovery via real supply and demand.</li>
+    <li><strong>Leverage:</strong> 1× to 10×. Margin posted in USDC.</li>
+    <li><strong>Settlement:</strong> Automatic on-chain within 30 seconds of oracle confirmation.</li>
+    <li><strong>Oracles:</strong> Pyth Network (primary), Chainlink (secondary), UMA Optimistic Oracle (dispute).</li>
+    <li><strong>Fees:</strong> 0.05% maker / 0.10% taker. 50% directed to weekly $PREDX buyback and burn.</li>
+  </ul>
+
+  <div class="callout note">
+    <div class="callout-ico">ℹ</div>
+    <div class="callout-body"><strong>API versioning.</strong> All endpoints are versioned under <code>/v1</code>. Breaking changes are published to the changelog with a minimum 30-day deprecation notice before any version is sunset.</div>
+  </div>
+</div>
+
+<!-- D: QUICKSTART -->
+<div class="page" id="page-d-quickstart">
+  <div class="bc">Dev Docs <span>/</span> Introduction <span>/</span> <span class="cur">Quickstart</span></div>
+  <div class="eyebrow">Introduction</div>
+  <h1>Quickstart</h1>
+  <div class="px-sep"><i></i><i></i><i></i></div>
+  <div class="lead">Place your first leveraged order on Predix Testnet in under five minutes using the JavaScript SDK.</div>
+
+  <h2>01 — Install</h2>
+  <pre><div class="pre-bar"><span class="pre-lang">bash</span><button class="pre-copy" onclick="cp(this)">copy</button></div><code>npm install @predix/sdk ethers</code></pre>
+
+  <h2>02 — Initialise client</h2>
+  <pre><div class="pre-bar"><span class="pre-lang">typescript</span><button class="pre-copy" onclick="cp(this)">copy</button></div><code><span class="kw">import</span> { PredixClient } <span class="kw">from</span> <span class="str">'@predix/sdk'</span>;
+<span class="kw">import</span> { ethers } <span class="kw">from</span> <span class="str">'ethers'</span>;
+
+<span class="kw">const</span> wallet = <span class="kw">new</span> ethers.<span class="fn">Wallet</span>(process.env.PRIVATE_KEY);
+<span class="kw">const</span> client = <span class="kw">new</span> <span class="fn">PredixClient</span>({
+  apiKey:  process.env.PREDIX_API_KEY,
+  network: <span class="str">'testnet'</span>,
+  signer:  wallet,
+});</code></pre>
+
+  <h2>03 — Fetch a market</h2>
+  <pre><div class="pre-bar"><span class="pre-lang">typescript</span><button class="pre-copy" onclick="cp(this)">copy</button></div><code><span class="kw">const</span> markets = <span class="kw">await</span> client.markets.<span class="fn">list</span>({ status: <span class="str">'active'</span>, limit: <span class="num">5</span> });
+<span class="kw">const</span> market = markets.data[<span class="num">0</span>];
+<span class="cm">// { id: 'mkt_btc_100k_q2', question: 'Will BTC exceed $100,000 by Q2 2025?', ... }</span></code></pre>
+
+  <h2>04 — Submit a leveraged order</h2>
+  <pre><div class="pre-bar"><span class="pre-lang">typescript</span><button class="pre-copy" onclick="cp(this)">copy</button></div><code><span class="kw">const</span> order = <span class="kw">await</span> client.orders.<span class="fn">create</span>({
+  marketId:  market.id,
+  side:      <span class="str">'yes'</span>,
+  orderType: <span class="str">'limit'</span>,
+  price:     <span class="num">0.72</span>,     <span class="cm">// implied probability 0.01–0.99</span>
+  size:      <span class="num">100</span>,      <span class="cm">// USDC notional</span>
+  leverage:  <span class="num">5</span>,       <span class="cm">// 1–10</span>
+});
+<span class="cm">// { id: 'ord_9f3bc2...', status: 'open', initialMargin: 20.00 }</span></code></pre>
+
+  <h2>05 — Subscribe to updates</h2>
+  <pre><div class="pre-bar"><span class="pre-lang">typescript</span><button class="pre-copy" onclick="cp(this)">copy</button></div><code><span class="kw">const</span> ws = client.<span class="fn">ws</span>();
+ws.<span class="fn">subscribe</span>({ channel: <span class="str">'orders'</span>, marketId: market.id });
+ws.<span class="fn">on</span>(<span class="str">'order.update'</span>, (e) => console.<span class="fn">log</span>(e.orderId, e.status));
+ws.<span class="fn">on</span>(<span class="str">'position.liquidation_warning'</span>, (e) => console.<span class="fn">warn</span>(<span class="str">'WARNING'</span>, e));</code></pre>
+
+  <div class="callout tip">
+    <div class="callout-ico">▸</div>
+    <div class="callout-body"><strong>Margin check.</strong> At 5× leverage a 100 USDC notional order requires 20 USDC initial margin. Ensure <code>available_balance ≥ initial_margin + maintenance_margin</code> before submitting.</div>
+  </div>
+</div>
+
+<!-- D: AUTH -->
+<div class="page" id="page-d-auth">
+  <div class="bc">Dev Docs <span>/</span> Introduction <span>/</span> <span class="cur">Authentication</span></div>
+  <div class="eyebrow">Introduction</div>
+  <h1>Authentication</h1>
+  <div class="px-sep"><i></i><i></i><i></i></div>
+  <div class="lead">All API requests require an API key. Mutating endpoints (orders, withdrawals) additionally require an EIP-712 wallet signature to prevent API key theft from enabling unauthorised fund movement.</div>
+
+  <h2>API key header</h2>
+  <pre><div class="pre-bar"><span class="pre-lang">http</span><button class="pre-copy" onclick="cp(this)">copy</button></div><code>GET /v1/markets HTTP/1.1
+Host: testnet-api.predix.io
+X-Predix-Api-Key: pk_test_xxxxxxxxxxxxxxxxxxxxxxxx
+Content-Type: application/json</code></pre>
+
+  <h2>API key scopes</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Scope</th><th>Permissions</th><th>Order submission</th></tr></thead>
+      <tbody>
+        <tr><td>read</td><td>Read-only: markets, order book, public data</td><td>No</td></tr>
+        <tr><td>trade</td><td>read + order create, amend, cancel</td><td>Yes</td></tr>
+        <tr><td>withdraw</td><td>trade + withdrawal initiation</td><td>Yes</td></tr>
+        <tr><td>admin</td><td>Full access including key management</td><td>Yes</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>EIP-712 wallet signature</h2>
+  <pre><div class="pre-bar"><span class="pre-lang">typescript</span><button class="pre-copy" onclick="cp(this)">copy</button></div><code><span class="kw">import</span> { signOrder } <span class="kw">from</span> <span class="str">'@predix/sdk'</span>;
+
+<span class="kw">const</span> payload = { marketId: <span class="str">'mkt_btc_100k_q2'</span>, side: <span class="str">'yes'</span>, price: <span class="num">0.72</span>,
+                   size: <span class="num">100</span>, leverage: <span class="num">5</span>, nonce: Date.<span class="fn">now</span>() };
+
+<span class="kw">const</span> signature = <span class="kw">await</span> <span class="fn">signOrder</span>(wallet, payload);
+<span class="kw">await</span> client.orders.<span class="fn">create</span>({ ...payload, signature });</code></pre>
+
+  <div class="callout warn">
+    <div class="callout-ico">⚠</div>
+    <div class="callout-body"><strong>Never expose API keys client-side.</strong> Keys with <code>withdraw</code> scope must be stored in a hardware-backed secret manager. Rotate keys on a 90-day cycle minimum.</div>
+  </div>
+</div>
+
+<!-- D: ERRORS -->
+<div class="page" id="page-d-errors">
+  <div class="bc">Dev Docs <span>/</span> Introduction <span>/</span> <span class="cur">Errors & Rate Limits</span></div>
+  <div class="eyebrow">Introduction</div>
+  <h1>Errors & Rate Limits</h1>
+  <div class="px-sep"><i></i><i></i><i></i></div>
+  <div class="lead">All errors return a consistent JSON envelope. Rate limits are enforced per API key per endpoint category using a sliding window algorithm.</div>
+
+  <h2>Error envelope</h2>
+  <pre><div class="pre-bar"><span class="pre-lang">json</span><button class="pre-copy" onclick="cp(this)">copy</button></div><code>{
+  <span class="key">"error"</span>: {
+    <span class="key">"code"</span>:      <span class="str">"INSUFFICIENT_MARGIN"</span>,
+    <span class="key">"message"</span>:   <span class="str">"Required margin 50 USDC exceeds available balance 32.4 USDC."</span>,
+    <span class="key">"details"</span>:   { <span class="key">"required"</span>: <span class="num">50.00</span>, <span class="key">"available"</span>: <span class="num">32.40</span> },
+    <span class="key">"requestId"</span>: <span class="str">"req_8f3ac901d2"</span>
+  }
+}</code></pre>
+
+  <h2>HTTP status codes</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Status</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>200</td><td>Request succeeded</td></tr>
+        <tr><td>400</td><td>Bad request — malformed payload or validation failure</td></tr>
+        <tr><td>401</td><td>Unauthorised — invalid or missing API key / signature</td></tr>
+        <tr><td>403</td><td>Forbidden — API key lacks required scope</td></tr>
+        <tr><td>404</td><td>Resource not found</td></tr>
+        <tr><td>409</td><td>Conflict — duplicate order nonce</td></tr>
+        <tr><td>422</td><td>Business rule violation — insufficient margin, market closed</td></tr>
+        <tr><td>429</td><td>Rate limit exceeded</td></tr>
+        <tr><td>500</td><td>Internal server error</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Rate limits</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Category</th><th>Limit</th><th>Window</th></tr></thead>
+      <tbody>
+        <tr><td>Market data (read)</td><td>300 req</td><td>60 s</td></tr>
+        <tr><td>Order submission</td><td>60 req</td><td>60 s</td></tr>
+        <tr><td>Order cancellation</td><td>120 req</td><td>60 s</td></tr>
+        <tr><td>Account endpoints</td><td>60 req</td><td>60 s</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <pre><div class="pre-bar"><span class="pre-lang">http response headers</span></div><code>X-RateLimit-Limit:     60
+X-RateLimit-Remaining: 43
+X-RateLimit-Reset:     1714000060</code></pre>
+</div>
+
+<!-- D: ARCHITECTURE -->
+<div class="page" id="page-d-arch">
+  <div class="bc">Dev Docs <span>/</span> Architecture <span>/</span> <span class="cur">System Architecture</span></div>
+  <div class="eyebrow">Architecture</div>
+  <h1>System Architecture</h1>
+  <div class="px-sep"><i></i><i></i><i></i></div>
+  <div class="lead">Predix separates order matching from settlement. Matching is performed off-chain for throughput. Settlement, margin accounting, and liquidations are enforced on Ethereum L1.</div>
+
+  <div class="arch">
+    <div class="arch-lbl">Client layer</div>
+    <div class="arch-row">
+      <div class="arch-box ab-secondary">Web App</div>
+      <div class="arch-box ab-secondary">Mobile</div>
+      <div class="arch-box ab-secondary">Telegram Mini-App</div>
+      <div class="arch-box ab-secondary">API / Bot</div>
+    </div>
+    <div class="arch-arrow">↕ REST / WebSocket</div>
+    <div class="arch-sep"></div>
+    <div class="arch-lbl">Off-chain layer</div>
+    <div class="arch-row">
+      <div class="arch-box ab-primary">CLOB Matching Engine</div>
+      <div class="arch-box ab-primary">Risk Engine</div>
+      <div class="arch-box ab-secondary">Order Gateway</div>
+    </div>
+    <div class="arch-arrow">↕ Settlement batch (~12s)</div>
+    <div class="arch-sep"></div>
+    <div class="arch-lbl">On-chain layer — Ethereum L1</div>
+    <div class="arch-row">
+      <div class="arch-box ab-primary">Settlement Contract</div>
+      <div class="arch-box ab-primary">Margin Contract</div>
+      <div class="arch-box ab-secondary">PREDX Token</div>
+    </div>
+    <div class="arch-arrow">↕ Price & resolution feeds</div>
+    <div class="arch-sep"></div>
+    <div class="arch-lbl">Oracle layer</div>
+    <div class="arch-row">
+      <div class="arch-box ab-oracle">Pyth Network</div>
+      <div class="arch-box ab-oracle">Chainlink</div>
+      <div class="arch-box ab-oracle">UMA Optimistic Oracle</div>
+    </div>
+  </div>
+
+  <h2>Off-chain components</h2>
+
+  <h3>CLOB Matching Engine</h3>
+  <p>Maintains a real-time central limit order book per market. Orders are matched using <strong>price-time priority</strong>. Fills are batched into Ethereum transactions every block (~12s). The engine processes hundreds of orders per second without on-chain gas for each submission.</p>
+
+  <h3>Risk Engine</h3>
+  <p>Evaluates margin sufficiency on every order submission and price update. Maintains a real-time snapshot of initial and maintenance margin requirements per account. Triggers liquidation instructions to the on-chain liquidation module when thresholds are breached.</p>
+
+  <h3>Order Gateway</h3>
+  <p>Authenticates requests, validates EIP-712 signatures, enforces rate limits, and routes orders to the matching engine. Exposes both the REST API and the WebSocket event stream.</p>
+
+  <h2>On-chain components</h2>
+
+  <h3>Settlement Contract</h3>
+  <p>Final settlement is executed on-chain upon oracle confirmation. Distributes proceeds to winning positions and returns remaining collateral to losing positions net of fees.</p>
+
+  <h3>Margin Contract</h3>
+  <p>Holds USDC collateral for all open positions. Accepts EIP-712 authenticated deposit and withdrawal instructions. Executes liquidations as instructed by the liquidation module.</p>
+</div>
+
+<!-- D: ORACLE -->
+<div class="page" id="page-d-oracle">
+  <div class="bc">Dev Docs <span>/</span> Architecture <span>/</span> <span class="cur">Oracle Stack</span></div>
+  <div class="eyebrow">Architecture</div>
+  <h1>Oracle Stack</h1>
+  <div class="px-sep"><i></i><i></i><i></i></div>
+  <div class="lead">Predix uses a three-layer oracle architecture. Each layer serves a distinct function in the resolution pipeline, with UMA providing the final arbitration backstop.</div>
+
+  <h2>Pyth Network — primary for price markets</h2>
+  <p>Pyth provides sub-second price attestations for crypto asset price markets. Pyth's pull-model allows on-chain contracts to consume price data published directly by first-party financial data providers. For any market whose resolution criterion is a crypto asset price, Pyth is the default and sole primary oracle.</p>
+
+  <h2>Chainlink — primary for event markets</h2>
+  <p>Sports outcomes, macroeconomic data releases, political events, and entertainment outcomes are resolved via Chainlink Any API adapters connected to pre-approved off-chain data providers. Data sources are disclosed per-market in the market metadata.</p>
+
+  <h2>UMA Optimistic Oracle — dispute arbitration</h2>
+  <p>Any unresolved or disputed outcome escalates to UMA. UMA's two-phase mechanism allows proposers to assert an outcome and challengers to dispute it within a liveness window. The UMA Data Verification Mechanism (DVM) token holder vote acts as the final arbiter.</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Category</th><th>Primary</th><th>Fallback</th><th>Dispute</th></tr></thead>
+      <tbody>
+        <tr><td>crypto</td><td>Pyth Network</td><td>Chainlink</td><td>UMA DVM</td></tr>
+        <tr><td>sports</td><td>Chainlink Any API</td><td>Manual review</td><td>UMA DVM</td></tr>
+        <tr><td>politics</td><td>Chainlink Any API</td><td>Manual review</td><td>UMA DVM</td></tr>
+        <tr><td>macro</td><td>Chainlink Any API</td><td>Manual review</td><td>UMA DVM</td></tr>
+        <tr><td>entertainment</td><td>Chainlink Any API</td><td>Manual review</td><td>UMA DVM</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- D: MARGIN ENGINE -->
+<div class="page" id="page-d-margin-engine">
+  <div class="bc">Dev Docs <span>/</span> Architecture <span>/</span> <span class="cur">Margin Engine</span></div>
+  <div class="eyebrow">Architecture</div>
+  <h1>Margin Engine</h1>
+  <div class="px-sep"><i></i><i></i><i></i></div>
+  <div class="lead">The margin engine enforces isolated margin across all leveraged positions in real-time. Understanding its parameters is essential before building any leveraged trading integration.</div>
+
+  <h2>Key parameters</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Parameter</th><th>Formula</th><th>Current value</th></tr></thead>
+      <tbody>
+        <tr><td>initial_margin_rate</td><td>1 ÷ leverage</td><td>10%–100% depending on leverage</td></tr>
+        <tr><td>maintenance_margin_rate</td><td>Fixed</td><td>5% of notional</td></tr>
+        <tr><td>liquidation_warning_rate</td><td>Fixed</td><td>7% of notional</td></tr>
+        <tr><td>liquidation_fee</td><td>Fixed</td><td>1% of notional</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Margin formulas</h2>
+  <pre><div class="pre-bar"><span class="pre-lang">formula</span><button class="pre-copy" onclick="cp(this)">copy</button></div><code>initial_margin     = notional / leverage
+maintenance_margin = notional * 0.05
+margin_ratio       = current_collateral / current_notional
+
+liquidation_price (YES long):
+  lp = entry_price - (initial_margin - maintenance_margin) / notional
+
+liquidation_price (NO long):
+  lp = entry_price + (initial_margin - maintenance_margin) / notional</code></pre>
+
+  <h2>Liquidation sequence</h2>
+  <ol class="dl">
+    <li>Risk engine evaluates <code>margin_ratio</code> on every mark price update</li>
+    <li>When <code>margin_ratio &lt; 0.07</code> → emit <code>position.liquidation_warning</code> WebSocket event</li>
+    <li>One block (~12s) grace period for manual margin addition</li>
+    <li>When <code>margin_ratio &lt; 0.05</code> → liquidation contract closes position at best available CLOB price</li>
+    <li>Liquidation fee deducted from remaining collateral</li>
+    <li>Residual collateral returned to account available balance</li>
+  </ol>
+
+  <div class="callout danger">
+    <div class="callout-ico">!</div>
+    <div class="callout-body"><strong>No partial liquidations in v1.</strong> The entire position is closed when the maintenance threshold is breached. Partial liquidation functionality is planned for protocol v2.</div>
+  </div>
+</div>
+
+<!-- D: SETTLEMENT -->
+<div class="page" id="page-d-settlement">
+  <div class="bc">Dev Docs <span>/</span> Architecture <span>/</span> <span class="cur">Settlement</span></div>
+  <div class="eyebrow">Architecture</div>
+  <h1>Settlement</h1>
+  <div class="px-sep"><i></i><i></i><i></i></div>
+  <div class="lead">Market outcomes settle on-chain automatically upon oracle confirmation. Settlement is permissionless — anyone can trigger the settlement transaction after the oracle attests to the outcome.</div>
+
+  <h2>Settlement sequence</h2>
+  <ol class="dl">
+    <li>Primary oracle attests to the final outcome (YES or NO) on-chain</li>
+    <li>Settlement Contract emits <code>MarketResolved(marketId, outcome, timestamp)</code></li>
+    <li>Contract iterates open positions and distributes proceeds</li>
+    <li>Winning positions receive 1.00 × notional in USDC</li>
+    <li>Losing positions forfeit their collateral (capped at initial margin)</li>
+    <li>Trading fees sent to fee treasury for weekly buyback cycle</li>
+    <li>Settled USDC credited to account balances immediately</li>
+  </ol>
+
+  <h2>Settlement payoff</h2>
+  <pre><div class="pre-bar"><span class="pre-lang">formula</span><button class="pre-copy" onclick="cp(this)">copy</button></div><code>outcome = YES:
+  YES position pnl = (1.00 - entry_price) * notional
+  NO  position pnl = (0.00 - entry_price) * notional
+
+outcome = NO:
+  YES position pnl = (0.00 - entry_price) * notional
+  NO  position pnl = (1.00 - entry_price) * notional
+
+net_payout = initial_margin + pnl - fees
+           (floored at 0 — cannot lose more than initial margin)</code></pre>
+
+  <h2>Listening on-chain</h2>
+  <pre><div class="pre-bar"><span class="pre-lang">typescript</span><button class="pre-copy" onclick="cp(this)">copy</button></div><code><span class="kw">import</span> { ethers } <span class="kw">from</span> <span class="str">'ethers'</span>;
+<span class="kw">import</span> SettlementABI <span class="kw">from</span> <span class="str">'@predix/sdk/abis/Settlement.json'</span>;
+
+<span class="kw">const</span> contract = <span class="kw">new</span> ethers.<span class="fn">Contract</span>(SETTLEMENT_ADDR, SettlementABI, provider);
+
+contract.<span class="fn">on</span>(<span class="str">'MarketResolved'</span>, (marketId, outcome, timestamp) => {
+  console.<span class="fn">log</span>(`${marketId} resolved: ${outcome} at ${timestamp}`);
+});</code></pre>
+</div>
+
+<!-- D: API MARKETS -->
+<div class="page" id="page-d-api-markets">
+  <div class="bc">Dev Docs <span>/</span> REST API <span>/</span> <span class="cur">Markets</span></div>
+  <div class="eyebrow">REST API</div>
+  <h1>Markets</h1>
+  <div class="px-sep"><i></i><i></i><i></i></div>
+  <div class="lead">Retrieve market metadata, live order book snapshots, and trade history. All market endpoints are public and do not require authentication.</div>
+
+  <div class="endpoint">
+    <div class="ep-hdr">
+      <span class="badge badge-get">GET</span>
+      <span class="ep-path">/v1/markets</span>
+    </div>
+    <div class="ep-body">
+      <div class="ep-desc">Paginated list of markets. Filterable by status, category, and resolution date.</div>
+      <div class="params-hdr">Query Parameters</div>
+      <div class="param-row"><span class="param-name">status</span><span class="param-type">string</span><span class="param-desc"><code>active</code> | <code>resolved</code> | <code>all</code>. Default: <code>active</code></span></div>
+      <div class="param-row"><span class="param-name">category</span><span class="param-type">string</span><span class="param-desc"><code>crypto</code> | <code>sports</code> | <code>politics</code> | <code>macro</code> | <code>entertainment</code></span></div>
+      <div class="param-row"><span class="param-name">limit</span><span class="param-type">integer</span><span class="param-desc">Results per page. Default: 20. Max: 100.</span></div>
+      <div class="param-row"><span class="param-name">cursor</span><span class="param-type">string</span><span class="param-desc">Pagination cursor from a previous response.</span></div>
+      <pre><div class="pre-bar"><span class="pre-lang">json — 200</span><button class="pre-copy" onclick="cp(this)">copy</button></div><code>{
+  <span class="key">"data"</span>: [{
+    <span class="key">"id"</span>:           <span class="str">"mkt_btc_100k_q2"</span>,
+    <span class="key">"question"</span>:     <span class="str">"Will BTC exceed $100,000 by end of Q2 2025?"</span>,
+    <span class="key">"category"</span>:    <span class="str">"crypto"</span>,
+    <span class="key">"status"</span>:       <span class="str">"active"</span>,
+    <span class="key">"closeTime"</span>:   <span class="num">1751327999</span>,
+    <span class="key">"bestYesPrice"</span>: <span class="num">0.72</span>,
+    <span class="key">"bestNoPrice"</span>:  <span class="num">0.27</span>,
+    <span class="key">"volume24h"</span>:    <span class="num">482300.00</span>,
+    <span class="key">"openInterest"</span>: <span class="num">1204700.00</span>
+  }],
+  <span class="key">"nextCursor"</span>: <span class="str">"cur_a9f3bc..."</span>,
+  <span class="key">"total"</span>: <span class="num">148</span>
+}</code></pre>
+    </div>
+  </div>
+
+  <div class="endpoint">
+    <div class="ep-hdr">
+      <span class="badge badge-get">GET</span>
+      <span class="ep-path">/v1/markets/{marketId}/orderbook</span>
+    </div>
+    <div class="ep-body">
+      <div class="ep-desc">Current order book snapshot. Returns up to 20 price levels per side.</div>
+      <div class="params-hdr">Path Parameters</div>
+      <div class="param-row"><span class="param-name">marketId</span><span class="param-type">string</span><span class="param-desc"><span class="badge badge-req">required</span></span></div>
+      <pre><div class="pre-bar"><span class="pre-lang">json — 200</span><button class="pre-copy" onclick="cp(this)">copy</button></div><code>{
+  <span class="key">"marketId"</span>:  <span class="str">"mkt_btc_100k_q2"</span>,
+  <span class="key">"timestamp"</span>: <span class="num">1714000000</span>,
+  <span class="key">"yes"</span>: {
+    <span class="key">"bids"</span>: [[<span class="num">0.72</span>, <span class="num">5000</span>], [<span class="num">0.71</span>, <span class="num">12000</span>]],
+    <span class="key">"asks"</span>: [[<span class="num">0.73</span>, <span class="num">3100</span>], [<span class="num">0.74</span>, <span class="num">6400</span>]]
+  },
+  <span class="key">"no"</span>: {
+    <span class="key">"bids"</span>: [[<span class="num">0.27</span>, <span class="num">3100</span>], [<span class="num">0.26</span>, <span class="num">6400</span>]],
+    <span class="key">"asks"</span>: [[<span class="num">0.28</span>, <span class="num">5000</span>], [<span class="num">0.29</span>, <span class="num">12000</span>]]
+  }
+}</code></pre>
+    </div>
+  </div>
+
+  <div class="endpoint">
+    <div class="ep-hdr">
+      <span class="badge badge-get">GET</span>
+      <span class="ep-path">/v1/markets/{marketId}/trades</span>
+    </div>
+    <div class="ep-body">
+      <div class="ep-desc">Historical trade feed for a market. Returns the last 500 trades by default, paginated via cursor.</div>
+      <div class="params-hdr">Query Parameters</div>
+      <div class="param-row"><span class="param-name">limit</span><span class="param-type">integer</span><span class="param-desc">Max 500. Default 100.</span></div>
+      <div class="param-row"><span class="param-name">cursor</span><span class="param-type">string</span><span class="param-desc">Pagination cursor.</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- D: API ORDERS -->
+<div class="page" id="page-d-api-orders">
+  <div class="bc">Dev Docs <span>/</span> REST API <span>/</span> <span class="cur">Orders</span></div>
+  <div class="eyebrow">REST API</div>
+  <h1>Orders</h1>
+  <div class="px-sep"><i></i><i></i><i></i></div>
+  <div class="lead">Create, query, amend, and cancel orders. All mutating endpoints require an API key with <code>trade</code> scope and a valid EIP-712 wallet signature.</div>
+
+  <div class="endpoint">
+    <div class="ep-hdr">
+      <span class="badge badge-post">POST</span>
+      <span class="ep-path">/v1/orders</span>
+    </div>
+    <div class="ep-body">
+      <div class="ep-desc">Submit a new order. Supports limit and market order types on both YES and NO sides with 1×–10× leverage.</div>
+      <div class="params-hdr">Body Parameters</div>
+      <div class="param-row"><span class="param-name">marketId</span><span class="param-type">string</span><span class="param-desc"><span class="badge badge-req">required</span> Target market identifier.</span></div>
+      <div class="param-row"><span class="param-name">side</span><span class="param-type">string</span><span class="param-desc"><span class="badge badge-req">required</span> <code>yes</code> or <code>no</code>.</span></div>
+      <div class="param-row"><span class="param-name">orderType</span><span class="param-type">string</span><span class="param-desc"><span class="badge badge-req">required</span> <code>limit</code> or <code>market</code>.</span></div>
+      <div class="param-row"><span class="param-name">price</span><span class="param-type">number</span><span class="param-desc">Required for limit orders. Range: <code>0.01–0.99</code>.</span></div>
+      <div class="param-row"><span class="param-name">size</span><span class="param-type">number</span><span class="param-desc"><span class="badge badge-req">required</span> USDC notional. Min: 10.</span></div>
+      <div class="param-row"><span class="param-name">leverage</span><span class="param-type">integer</span><span class="param-desc"><span class="badge badge-req">required</span> Integer 1–10.</span></div>
+      <div class="param-row"><span class="param-name">nonce</span><span class="param-type">integer</span><span class="param-desc"><span class="badge badge-req">required</span> Unix ms timestamp for deduplication.</span></div>
+      <div class="param-row"><span class="param-name">signature</span><span class="param-type">string</span><span class="param-desc"><span class="badge badge-req">required</span> EIP-712 signature over order payload.</span></div>
+      <div class="param-row"><span class="param-name">timeInForce</span><span class="param-type">string</span><span class="param-desc"><span class="badge badge-opt">optional</span> <code>GTC</code> (default) | <code>IOC</code> | <code>FOK</code>.</span></div>
+      <pre><div class="pre-bar"><span class="pre-lang">json — 201</span><button class="pre-copy" onclick="cp(this)">copy</button></div><code>{
+  <span class="key">"id"</span>:             <span class="str">"ord_9f3bc2a1d4"</span>,
+  <span class="key">"status"</span>:         <span class="str">"open"</span>,
+  <span class="key">"marketId"</span>:      <span class="str">"mkt_btc_100k_q2"</span>,
+  <span class="key">"side"</span>:           <span class="str">"yes"</span>,
+  <span class="key">"price"</span>:          <span class="num">0.72</span>,
+  <span class="key">"size"</span>:           <span class="num">100.00</span>,
+  <span class="key">"filledSize"</span>:     <span class="num">0.00</span>,
+  <span class="key">"leverage"</span>:       <span class="num">5</span>,
+  <span class="key">"initialMargin"</span>:  <span class="num">20.00</span>,
+  <span class="key">"createdAt"</span>:     <span class="num">1714000000</span>
+}</code></pre>
+    </div>
+  </div>
+
+  <div class="endpoint">
+    <div class="ep-hdr">
+      <span class="badge badge-get">GET</span>
+      <span class="ep-path">/v1/orders</span>
+    </div>
+    <div class="ep-body">
+      <div class="ep-desc">List all orders for the authenticated account. Filterable by status, market, and time range.</div>
+      <div class="params-hdr">Query Parameters</div>
+      <div class="param-row"><span class="param-name">status</span><span class="param-type">string</span><span class="param-desc"><code>open</code> | <code>filled</code> | <code>cancelled</code> | <code>all</code></span></div>
+      <div class="param-row"><span class="param-name">marketId</span><span class="param-type">string</span><span class="param-desc"><span class="badge badge-opt">optional</span> Filter by specific market.</span></div>
+    </div>
+  </div>
+
+  <div class="endpoint">
+    <div class="ep-hdr">
+      <span class="badge badge-del">DELETE</span>
+      <span class="ep-path">/v1/orders/{orderId}</span>
+    </div>
+    <div class="ep-body">
+      <div class="ep-desc">Cancel an open order. Partially filled orders may be cancelled; the unfilled remainder is released and margin is returned.</div>
+    </div>
+  </div>
+</div>
+
+<!-- D: API POSITIONS -->
+<div class="page" id="page-d-api-positions">
+  <div class="bc">Dev Docs <span>/</span> REST API <span>/</span> <span class="cur">Positions</span></div>
+  <div class="eyebrow">REST API</div>
+  <h1>Positions</h1>
+  <div class="px-sep"><i></i><i></i><i></i></div>
+  <div class="lead">Query open and historical positions with real-time margin ratio, unrealised PnL, and liquidation price.</div>
+
+  <div class="endpoint">
+    <div class="ep-hdr">
+      <span class="badge badge-get">GET</span>
+      <span class="ep-path">/v1/positions</span>
+    </div>
+    <div class="ep-body">
+      <div class="ep-desc">All open positions for the authenticated account.</div>
+      <pre><div class="pre-bar"><span class="pre-lang">json — 200</span><button class="pre-copy" onclick="cp(this)">copy</button></div><code>{
+  <span class="key">"data"</span>: [{
+    <span class="key">"id"</span>:                  <span class="str">"pos_a1b2c3"</span>,
+    <span class="key">"marketId"</span>:           <span class="str">"mkt_btc_100k_q2"</span>,
+    <span class="key">"side"</span>:                <span class="str">"yes"</span>,
+    <span class="key">"entryPrice"</span>:         <span class="num">0.72</span>,
+    <span class="key">"notional"</span>:           <span class="num">100.00</span>,
+    <span class="key">"leverage"</span>:           <span class="num">5</span>,
+    <span class="key">"collateral"</span>:         <span class="num">20.00</span>,
+    <span class="key">"marginRatio"</span>:        <span class="num">0.20</span>,
+    <span class="key">"maintenanceMargin"</span>:  <span class="num">5.00</span>,
+    <span class="key">"liquidationPrice"</span>:   <span class="num">0.57</span>,
+    <span class="key">"unrealisedPnl"</span>:      <span class="num">3.40</span>,
+    <span class="key">"status"</span>:              <span class="str">"open"</span>
+  }]
+}</code></pre>
+    </div>
+  </div>
+
+  <div class="endpoint">
+    <div class="ep-hdr">
+      <span class="badge badge-post">POST</span>
+      <span class="ep-path">/v1/positions/{positionId}/margin</span>
+    </div>
+    <div class="ep-body">
+      <div class="ep-desc">Add margin to an open position to increase the liquidation price buffer.</div>
+      <div class="params-hdr">Body Parameters</div>
+      <div class="param-row"><span class="param-name">amount</span><span class="param-type">number</span><span class="param-desc"><span class="badge badge-req">required</span> USDC to add as additional margin.</span></div>
+      <div class="param-row"><span class="param-name">signature</span><span class="param-type">string</span><span class="param-desc"><span class="badge badge-req">required</span> EIP-712 signature.</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- D: API ACCOUNT -->
+<div class="page" id="page-d-api-account">
+  <div class="bc">Dev Docs <span>/</span> REST API <span>/</span> <span class="cur">Account</span></div>
+  <div class="eyebrow">REST API</div>
+  <h1>Account</h1>
+  <div class="px-sep"><i></i><i></i><i></i></div>
+  <div class="lead">Retrieve account balances, deposit and withdraw USDC, and query trade and settlement history.</div>
+
+  <div class="endpoint">
+    <div class="ep-hdr">
+      <span class="badge badge-get">GET</span>
+      <span class="ep-path">/v1/account/balance</span>
+    </div>
+    <div class="ep-body">
+      <div class="ep-desc">USDC balance breakdown for the authenticated account.</div>
+      <pre><div class="pre-bar"><span class="pre-lang">json — 200</span><button class="pre-copy" onclick="cp(this)">copy</button></div><code>{
+  <span class="key">"address"</span>:          <span class="str">"0xABCD...1234"</span>,
+  <span class="key">"totalBalance"</span>:     <span class="num">1250.00</span>,
+  <span class="key">"availableBalance"</span>: <span class="num">1030.00</span>,
+  <span class="key">"lockedMargin"</span>:     <span class="num">220.00</span>,
+  <span class="key">"currency"</span>:         <span class="str">"USDC"</span>
+}</code></pre>
+    </div>
+  </div>
+
+  <div class="endpoint">
+    <div class="ep-hdr">
+      <span class="badge badge-post">POST</span>
+      <span class="ep-path">/v1/account/deposit</span>
+    </div>
+    <div class="ep-body">
+      <div class="ep-desc">Initiate a USDC deposit from the connected wallet to the margin contract.</div>
+      <div class="params-hdr">Body Parameters</div>
+      <div class="param-row"><span class="param-name">amount</span><span class="param-type">number</span><span class="param-desc"><span class="badge badge-req">required</span> USDC to deposit. Min: 10.</span></div>
+      <div class="param-row"><span class="param-name">signature</span><span class="param-type">string</span><span class="param-desc"><span class="badge badge-req">required</span> EIP-712 signed deposit intent.</span></div>
+    </div>
+  </div>
+
+  <div class="endpoint">
+    <div class="ep-hdr">
+      <span class="badge badge-post">POST</span>
+      <span class="ep-path">/v1/account/withdraw</span>
+    </div>
+    <div class="ep-body">
+      <div class="ep-desc">Initiate a USDC withdrawal from available balance back to the connected wallet.</div>
+      <div class="params-hdr">Body Parameters</div>
+      <div class="param-row"><span class="param-name">amount</span><span class="param-type">number</span><span class="param-desc"><span class="badge badge-req">required</span> USDC to withdraw. Must not exceed available_balance.</span></div>
+      <div class="param-row"><span class="param-name">signature</span><span class="param-type">string</span><span class="param-desc"><span class="badge badge-req">required</span> EIP-712 signed withdrawal intent.</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- D: WS CONN -->
+<div class="page" id="page-d-ws-conn">
+  <div class="bc">Dev Docs <span>/</span> WebSocket API <span>/</span> <span class="cur">Connection & Auth</span></div>
+  <div class="eyebrow">WebSocket API</div>
+  <h1>WebSocket Connection & Auth</h1>
+  <div class="px-sep"><i></i><i></i><i></i></div>
+  <div class="lead">The Predix WebSocket API streams real-time order book updates, trades, position changes, and account events with sub-100ms latency.</div>
+
+  <h2>Connecting</h2>
+  <pre><div class="pre-bar"><span class="pre-lang">typescript</span><button class="pre-copy" onclick="cp(this)">copy</button></div><code><span class="kw">const</span> ws = <span class="kw">new</span> <span class="fn">WebSocket</span>(<span class="str">'wss://testnet-ws.predix.io/v1'</span>);
+
+ws.onopen = () => ws.<span class="fn">send</span>(JSON.<span class="fn">stringify</span>({
+  type:   <span class="str">'auth'</span>,
+  apiKey: <span class="str">'pk_test_xxxxxxxx'</span>,
+}));</code></pre>
+
+  <h2>Message envelope</h2>
+  <pre><div class="pre-bar"><span class="pre-lang">json</span><button class="pre-copy" onclick="cp(this)">copy</button></div><code>{
+  <span class="key">"type"</span>:      <span class="str">"event_type"</span>,
+  <span class="key">"channel"</span>:   <span class="str">"channel_name"</span>,
+  <span class="key">"marketId"</span>:  <span class="str">"mkt_btc_100k_q2"</span>,
+  <span class="key">"timestamp"</span>: <span class="num">1714000000000</span>,
+  <span class="key">"seq"</span>:       <span class="num">100042</span>,
+  <span class="key">"data"</span>:      {}
+}</code></pre>
+
+  <p>Use the <code>seq</code> field to detect missed messages after reconnection. Request a snapshot re-subscription if sequence gaps are detected.</p>
+
+  <h2>Heartbeat & reconnect</h2>
+  <p>Server sends a <code>ping</code> frame every 30 seconds. Clients must respond with <code>pong</code> within 10 seconds. Implement exponential backoff on reconnect: 1s → 2s → 4s → 8s → … max 60s. Re-authenticate and re-subscribe all channels after reconnection.</p>
+</div>
+
+<!-- D: WS FEEDS -->
+<div class="page" id="page-d-ws-feeds">
+  <div class="bc">Dev Docs <span>/</span> WebSocket API <span>/</span> <span class="cur">Feeds & Channels</span></div>
+  <div class="eyebrow">WebSocket API</div>
+  <h1>Feeds & Channels</h1>
+  <div class="px-sep"><i></i><i></i><i></i></div>
+
+  <h2>Subscribe</h2>
+  <pre><div class="pre-bar"><span class="pre-lang">json — send</span><button class="pre-copy" onclick="cp(this)">copy</button></div><code>{ <span class="key">"type"</span>: <span class="str">"subscribe"</span>, <span class="key">"channel"</span>: <span class="str">"orderbook"</span>, <span class="key">"marketId"</span>: <span class="str">"mkt_btc_100k_q2"</span> }</code></pre>
+
+  <h2>Available channels</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Channel</th><th>Auth</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td>orderbook</td><td>No</td><td>Real-time order book diffs. Snapshot sent on subscribe.</td></tr>
+        <tr><td>trades</td><td>No</td><td>Public trade feed — every matched trade.</td></tr>
+        <tr><td>ticker</td><td>No</td><td>Best bid/ask and 24h stats updates.</td></tr>
+        <tr><td>orders</td><td>Yes</td><td>Order status events for authenticated account.</td></tr>
+        <tr><td>positions</td><td>Yes</td><td>Position updates: margin ratio, PnL, liquidation warnings.</td></tr>
+        <tr><td>account</td><td>Yes</td><td>Balance changes, deposits, withdrawals.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Liquidation warning event</h2>
+  <pre><div class="pre-bar"><span class="pre-lang">json — received</span><button class="pre-copy" onclick="cp(this)">copy</button></div><code>{
+  <span class="key">"type"</span>:    <span class="str">"position.liquidation_warning"</span>,
+  <span class="key">"channel"</span>: <span class="str">"positions"</span>,
+  <span class="key">"data"</span>: {
+    <span class="key">"positionId"</span>:            <span class="str">"pos_a1b2c3"</span>,
+    <span class="key">"marketId"</span>:              <span class="str">"mkt_btc_100k_q2"</span>,
+    <span class="key">"marginRatio"</span>:           <span class="num">0.053</span>,
+    <span class="key">"threshold"</span>:             <span class="num">0.050</span>,
+    <span class="key">"blocksUntilLiquidation"</span>: <span class="num">1</span>
+  }
+}</code></pre>
+
+  <div class="callout danger">
+    <div class="callout-ico">!</div>
+    <div class="callout-body"><strong>Act immediately on liquidation warnings.</strong> When <code>blocksUntilLiquidation</code> reaches 0, the on-chain contract executes the liquidation. <code>POST /v1/positions/{id}/margin</code> is the only way to prevent it once a warning is issued.</div>
+  </div>
+</div>
+
+<!-- D: CONTRACT ADDRESSES -->
+<div class="page" id="page-d-c-addrs">
+  <div class="bc">Dev Docs <span>/</span> Smart Contracts <span>/</span> <span class="cur">Contract Addresses</span></div>
+  <div class="eyebrow">Smart Contracts</div>
+  <h1>Contract Addresses</h1>
+  <div class="px-sep"><i></i><i></i><i></i></div>
+  <div class="lead">All Predix contracts are deployed on Ethereum. Testnet contracts are on Sepolia. Mainnet addresses will be published post-audit.</div>
+
+  <h2>Testnet — Sepolia</h2>
+  <div class="c-addr"><span class="c-addr-lbl">Settlement Contract</span><span class="c-addr-hash">0x1A2b3C4d5E6f7890AbCd1234EfGh5678IjKl90Mn</span></div>
+  <div class="c-addr"><span class="c-addr-lbl">Margin Contract</span><span class="c-addr-hash">0x2B3c4D5e6F7890bCdE1234FgHi5678JkLm90NoPq</span></div>
+  <div class="c-addr"><span class="c-addr-lbl">CLOB Engine</span><span class="c-addr-hash">0x3C4d5E6f7G8901cDeF1234GhIj5678KlMn90OpQr</span></div>
+  <div class="c-addr"><span class="c-addr-lbl">Liquidation Module</span><span class="c-addr-hash">0x4D5e6F7g8H9012dEfG1234HiJk5678LmNo90PqRs</span></div>
+  <div class="c-addr"><span class="c-addr-lbl">$PREDX Token</span><span class="c-addr-hash">0x5E6f7G8h9I0123eFgH1234IjKl5678MnOp90QrSt</span></div>
+  <div class="c-addr"><span class="c-addr-lbl">Staking Contract</span><span class="c-addr-hash">0x6F7g8H9i0J1234fGhI1234JkLm5678NoPq90RsTu</span></div>
+  <div class="c-addr"><span class="c-addr-lbl">Governance Module</span><span class="c-addr-hash">0x7G8h9I0j1K2345gHiJ1234KlMn5678OpQr90StUv</span></div>
+
+  <div class="callout warn">
+    <div class="callout-ico">⚠</div>
+    <div class="callout-body"><strong>Mainnet addresses are pending.</strong> Published upon security audit completion. Do not send mainnet funds to testnet addresses.</div>
+  </div>
+
+  <h2>ABI location</h2>
+  <pre><div class="pre-bar"><span class="pre-lang">bash</span><button class="pre-copy" onclick="cp(this)">copy</button></div><code><span class="cm"># Installed with the SDK</span>
+node_modules/@predix/sdk/abis/
+├── Settlement.json
+├── Margin.json
+├── ClobEngine.json
+├── Liquidation.json
+├── PredxToken.json
+├── Staking.json
+└── Governance.json</code></pre>
+</div>
+
+<!-- D: CLOB CONTRACT -->
+<div class="page" id="page-d-c-clob">
+  <div class="bc">Dev Docs <span>/</span> Smart Contracts <span>/</span> <span class="cur">CLOB Engine</span></div>
+  <div class="eyebrow">Smart Contracts</div>
+  <h1>CLOB Engine Contract</h1>
+  <div class="px-sep"><i></i><i></i><i></i></div>
+  <div class="lead">The on-chain CLOB Engine records canonical order state and emits events for all fills. Direct interaction is intended for protocol integrators and composability, not standard API users.</div>
+
+  <h2>Key functions</h2>
+  <pre><div class="pre-bar"><span class="pre-lang">solidity</span><button class="pre-copy" onclick="cp(this)">copy</button></div><code><span class="cm">/// @notice Submit a signed order directly on-chain</span>
+<span class="sol">function</span> <span class="fn">submitOrder</span>(
+    <span class="sol">bytes32</span> marketId,
+    <span class="sol">bool</span>    isBuy,
+    <span class="sol">uint256</span> price,
+    <span class="sol">uint256</span> size,
+    <span class="sol">uint8</span>   leverage,
+    <span class="sol">bytes</span>   calldata signature
+) <span class="sol">external</span> <span class="sol">returns</span> (<span class="sol">bytes32</span> orderId);
+
+<span class="cm">/// @notice Cancel an open order</span>
+<span class="sol">function</span> <span class="fn">cancelOrder</span>(<span class="sol">bytes32</span> orderId) <span class="sol">external</span>;
+
+<span class="cm">/// @notice Query order state</span>
+<span class="sol">function</span> <span class="fn">getOrder</span>(<span class="sol">bytes32</span> orderId)
+    <span class="sol">external view returns</span> (OrderLib.Order <span class="sol">memory</span>);</code></pre>
+
+  <h2>Key events</h2>
+  <pre><div class="pre-bar"><span class="pre-lang">solidity</span><button class="pre-copy" onclick="cp(this)">copy</button></div><code><span class="sol">event</span> <span class="fn">OrderSubmitted</span>(
+    <span class="sol">bytes32</span> indexed orderId,
+    <span class="sol">address</span> indexed trader,
+    <span class="sol">bytes32</span> indexed marketId,
+    <span class="sol">uint256</span> price,
+    <span class="sol">uint256</span> size,
+    <span class="sol">uint8</span>   leverage
+);
+
+<span class="sol">event</span> <span class="fn">OrderFilled</span>(
+    <span class="sol">bytes32</span> indexed orderId,
+    <span class="sol">uint256</span> filledSize,
+    <span class="sol">uint256</span> fillPrice,
+    <span class="sol">uint256</span> timestamp
+);
+
+<span class="sol">event</span> <span class="fn">OrderCancelled</span>(
+    <span class="sol">bytes32</span> indexed orderId,
+    <span class="sol">address</span> indexed trader
+);</code></pre>
+</div>
+
+<!-- D: PREDX TOKEN -->
+<div class="page" id="page-d-c-predx">
+  <div class="bc">Dev Docs <span>/</span> Smart Contracts <span>/</span> <span class="cur">$PREDX Token</span></div>
+  <div class="eyebrow">Smart Contracts</div>
+  <h1>$PREDX Token Contract</h1>
+  <div class="px-sep"><i></i><i></i><i></i></div>
+  <div class="lead">$PREDX is an ERC-20 token with a built-in burn interface. The fee treasury executes weekly buyback-and-burn transactions directly through this interface.</div>
+
+  <h2>Token spec</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Property</th><th>Value</th></tr></thead>
+      <tbody>
+        <tr><td>standard</td><td>ERC-20</td></tr>
+        <tr><td>symbol</td><td>PREDX</td></tr>
+        <tr><td>decimals</td><td>18</td></tr>
+        <tr><td>max_supply</td><td>1,000,000,000 PREDX</td></tr>
+        <tr><td>mintable</td><td>false — supply fixed at deployment</td></tr>
+        <tr><td>burn_mechanism</td><td>Weekly buyback-and-burn from 50% of protocol fees</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Burn interface</h2>
+  <pre><div class="pre-bar"><span class="pre-lang">solidity</span><button class="pre-copy" onclick="cp(this)">copy</button></div><code><span class="cm">/// @notice Burns tokens. Called by fee treasury after weekly buyback.</span>
+<span class="sol">function</span> <span class="fn">burn</span>(<span class="sol">uint256</span> amount) <span class="sol">external</span>;
+
+<span class="sol">event</span> <span class="fn">TokensBurned</span>(
+    <span class="sol">address</span> indexed from,
+    <span class="sol">uint256</span> amount,
+    <span class="sol">uint256</span> totalBurned,
+    <span class="sol">uint256</span> timestamp
+);</code></pre>
+</div>
+
+<!-- D: STAKING -->
+<div class="page" id="page-d-c-staking">
+  <div class="bc">Dev Docs <span>/</span> Smart Contracts <span>/</span> <span class="cur">Staking & Governance</span></div>
+  <div class="eyebrow">Smart Contracts</div>
+  <h1>Staking & Governance</h1>
+  <div class="px-sep"><i></i><i></i><i></i></div>
+  <div class="lead">$PREDX holders stake tokens to earn USDC revenue share, Season XP multipliers, and governance voting weight. Staking is enforced by on-chain contracts with a 7-day unstaking cooldown.</div>
+
+  <h2>Staking tiers</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Tier</th><th>Min stake</th><th>Revenue weight</th><th>XP multiplier</th></tr></thead>
+      <tbody>
+        <tr><td>Bronze</td><td>1,000 PREDX</td><td>1×</td><td>1.1×</td></tr>
+        <tr><td>Silver</td><td>10,000 PREDX</td><td>2×</td><td>1.3×</td></tr>
+        <tr><td>Gold</td><td>50,000 PREDX</td><td>5×</td><td>1.6×</td></tr>
+        <tr><td>Platinum</td><td>200,000 PREDX</td><td>12×</td><td>2.0×</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Contract interface</h2>
+  <pre><div class="pre-bar"><span class="pre-lang">solidity</span><button class="pre-copy" onclick="cp(this)">copy</button></div><code><span class="cm">/// @notice Stake PREDX tokens</span>
+<span class="sol">function</span> <span class="fn">stake</span>(<span class="sol">uint256</span> amount) <span class="sol">external</span>;
+
+<span class="cm">/// @notice Initiate unstaking — 7-day cooldown begins</span>
+<span class="sol">function</span> <span class="fn">unstake</span>(<span class="sol">uint256</span> amount) <span class="sol">external</span>;
+
+<span class="cm">/// @notice Claim accrued USDC revenue share</span>
+<span class="sol">function</span> <span class="fn">claimRewards</span>() <span class="sol">external returns</span> (<span class="sol">uint256</span> rewardAmount);
+
+<span class="cm">/// @notice Cast vote on an active governance proposal</span>
+<span class="sol">function</span> <span class="fn">castVote</span>(<span class="sol">uint256</span> proposalId, <span class="sol">bool</span> support) <span class="sol">external</span>;</code></pre>
+
+  <h2>Governable parameters</h2>
+  <ul class="dl">
+    <li>Maximum leverage cap (currently 10×)</li>
+    <li>Maker / taker fee tiers</li>
+    <li>Maintenance margin ratio (currently 5%)</li>
+    <li>Liquidation fee (currently 1%)</li>
+    <li>New market category listings</li>
+    <li>Fee treasury allocation ratios</li>
+  </ul>
+</div>
+
+<!-- D: SDK JS -->
+<div class="page" id="page-d-sdk-js">
+  <div class="bc">Dev Docs <span>/</span> SDKs <span>/</span> <span class="cur">JavaScript / TypeScript</span></div>
+  <div class="eyebrow">SDKs</div>
+  <h1>JavaScript / TypeScript SDK</h1>
+  <div class="px-sep"><i></i><i></i><i></i></div>
+  <div class="lead">The official Predix JS/TS SDK provides a fully typed client for all REST and WebSocket endpoints, EIP-712 signing utilities, and contract interaction helpers.</div>
+
+  <h2>Install</h2>
+  <pre><div class="pre-bar"><span class="pre-lang">bash</span><button class="pre-copy" onclick="cp(this)">copy</button></div><code>npm install @predix/sdk ethers   <span class="cm"># ethers v6 peer dependency</span></code></pre>
+
+  <h2>Configuration</h2>
+  <pre><div class="pre-bar"><span class="pre-lang">typescript</span><button class="pre-copy" onclick="cp(this)">copy</button></div><code><span class="kw">import</span> { PredixClient } <span class="kw">from</span> <span class="str">'@predix/sdk'</span>;
+<span class="kw">import</span> { ethers } <span class="kw">from</span> <span class="str">'ethers'</span>;
+
+<span class="kw">const</span> provider = <span class="kw">new</span> ethers.<span class="fn">JsonRpcProvider</span>(process.env.RPC_URL);
+<span class="kw">const</span> wallet   = <span class="kw">new</span> ethers.<span class="fn">Wallet</span>(process.env.PRIVATE_KEY, provider);
+
+<span class="kw">const</span> client = <span class="kw">new</span> <span class="fn">PredixClient</span>({
+  apiKey:  process.env.PREDIX_API_KEY,
+  network: <span class="str">'testnet'</span>,    <span class="cm">// 'mainnet' | 'testnet'</span>
+  signer:  wallet,
+});</code></pre>
+
+  <h2>TypeScript types</h2>
+  <pre><div class="pre-bar"><span class="pre-lang">typescript</span><button class="pre-copy" onclick="cp(this)">copy</button></div><code><span class="kw">import</span> <span class="kw">type</span> { Market, Order, Position, OrderBook,
+              CreateOrderParams, WsEvent } <span class="kw">from</span> <span class="str">'@predix/sdk/types'</span>;</code></pre>
+
+  <h2>Reference</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Namespace</th><th>Methods</th></tr></thead>
+      <tbody>
+        <tr><td>client.markets</td><td><code>.list()</code> <code>.get(id)</code> <code>.orderbook(id)</code> <code>.trades(id)</code></td></tr>
+        <tr><td>client.orders</td><td><code>.create()</code> <code>.list()</code> <code>.get(id)</code> <code>.cancel(id)</code></td></tr>
+        <tr><td>client.positions</td><td><code>.list()</code> <code>.get(id)</code> <code>.addMargin(id, amt)</code></td></tr>
+        <tr><td>client.account</td><td><code>.balance()</code> <code>.deposit()</code> <code>.withdraw()</code></td></tr>
+        <tr><td>client.ws()</td><td><code>.subscribe()</code> <code>.unsubscribe()</code> <code>.on(event, cb)</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- D: SDK PYTHON -->
+<div class="page" id="page-d-sdk-py">
+  <div class="bc">Dev Docs <span>/</span> SDKs <span>/</span> <span class="cur">Python</span></div>
+  <div class="eyebrow">SDKs</div>
+  <h1>Python SDK</h1>
+  <div class="px-sep"><i></i><i></i><i></i></div>
+  <div class="lead">Designed for quantitative trading workflows, backtesting pipelines, and data analysis. Provides both synchronous and async interfaces via httpx and websockets.</div>
+
+  <h2>Install</h2>
+  <pre><div class="pre-bar"><span class="pre-lang">bash</span><button class="pre-copy" onclick="cp(this)">copy</button></div><code>pip install predix-sdk</code></pre>
+
+  <h2>Sync usage</h2>
+  <pre><div class="pre-bar"><span class="pre-lang">python</span><button class="pre-copy" onclick="cp(this)">copy</button></div><code><span class="kw">from</span> predix <span class="kw">import</span> PredixClient
+
+client = <span class="fn">PredixClient</span>(
+    api_key=<span class="str">"pk_test_xxxx"</span>,
+    private_key=<span class="str">"0xYourKey"</span>,
+    network=<span class="str">"testnet"</span>
+)
+
+markets = client.markets.<span class="fn">list</span>(status=<span class="str">"active"</span>, category=<span class="str">"crypto"</span>)
+order   = client.orders.<span class="fn">create</span>(
+    market_id=<span class="str">"mkt_btc_100k_q2"</span>, side=<span class="str">"yes"</span>,
+    order_type=<span class="str">"limit"</span>, price=<span class="num">0.72</span>, size=<span class="num">100</span>, leverage=<span class="num">5</span>
+)</code></pre>
+
+  <h2>Async usage</h2>
+  <pre><div class="pre-bar"><span class="pre-lang">python</span><button class="pre-copy" onclick="cp(this)">copy</button></div><code><span class="kw">import</span> asyncio
+<span class="kw">from</span> predix <span class="kw">import</span> AsyncPredixClient
+
+<span class="kw">async def</span> <span class="fn">main</span>():
+    <span class="kw">async with</span> <span class="fn">AsyncPredixClient</span>(api_key=<span class="str">"..."</span>, network=<span class="str">"testnet"</span>) <span class="kw">as</span> client:
+        <span class="kw">async for</span> event <span class="kw">in</span> client.ws.<span class="fn">subscribe</span>(
+            channel=<span class="str">"orderbook"</span>, market_id=<span class="str">"mkt_btc_100k_q2"</span>
+        ):
+            <span class="fn">print</span>(event.data)
+
+asyncio.<span class="fn">run</span>(<span class="fn">main</span>())</code></pre>
+</div>
+
+<!-- D: SDK TELEGRAM -->
+<div class="page" id="page-d-sdk-tg">
+  <div class="bc">Dev Docs <span>/</span> SDKs <span>/</span> <span class="cur">Telegram Mini-App</span></div>
+  <div class="eyebrow">SDKs</div>
+  <h1>Telegram Mini-App SDK</h1>
+  <div class="px-sep"><i></i><i></i><i></i></div>
+  <div class="lead">Embed full Predix trading inside a Telegram bot using the Mini-App SDK. Wraps the standard JS SDK with Telegram WebApp APIs for authentication and deep linking.</div>
+
+  <h2>Initialise</h2>
+  <pre><div class="pre-bar"><span class="pre-lang">javascript</span><button class="pre-copy" onclick="cp(this)">copy</button></div><code><span class="kw">import</span> { PredixTelegramClient } <span class="kw">from</span> <span class="str">'@predix/sdk/telegram'</span>;
+
+<span class="kw">const</span> tg     = window.Telegram.WebApp;
+<span class="kw">const</span> client = <span class="kw">new</span> <span class="fn">PredixTelegramClient</span>({
+  telegramInitData: tg.initData,
+  network: <span class="str">'testnet'</span>,
+});
+
+<span class="kw">await</span> client.<span class="fn">authenticate</span>(); <span class="cm">// validates initData server-side</span></code></pre>
+
+  <div class="callout warn">
+    <div class="callout-ico">⚠</div>
+    <div class="callout-body"><strong>Always validate initData server-side.</strong> Use HMAC-SHA256 verification on your backend before issuing API keys or accepting orders. Client-side validation is insufficient.</div>
+  </div>
+
+  <h2>Deep link format</h2>
+  <pre><div class="pre-bar"><span class="pre-lang">text</span></div><code>https://t.me/PredixBot/app?startapp=market_mkt_btc_100k_q2</code></pre>
+</div>
+
+<!-- D: SECURITY -->
+<div class="page" id="page-d-security">
+  <div class="bc">Dev Docs <span>/</span> Security <span>/</span> <span class="cur">Audits & Bug Bounty</span></div>
+  <div class="eyebrow">Security</div>
+  <h1>Audits & Bug Bounty</h1>
+  <div class="px-sep"><i></i><i></i><i></i></div>
+  <div class="lead">All smart contracts undergo independent audits before mainnet deployment. A public bug bounty programme is active from testnet launch.</div>
+
+  <h2>Audit schedule</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Scope</th><th>Auditor</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>CLOB, Margin, Settlement</td><td>TBD</td><td><span class="badge badge-soon">Scheduled</span></td></tr>
+        <tr><td>$PREDX Token & Staking</td><td>TBD</td><td><span class="badge badge-soon">Scheduled</span></td></tr>
+        <tr><td>Governance Module</td><td>TBD</td><td><span class="badge badge-soon">Scheduled</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Bug bounty</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Severity</th><th>Reward</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>Critical</td><td>Up to $100,000 USDC</td><td>Fund drain, unauthorised minting, margin bypass</td></tr>
+        <tr><td>High</td><td>$10,000 – $50,000 USDC</td><td>Liquidation manipulation, oracle spoofing</td></tr>
+        <tr><td>Medium</td><td>$1,000 – $10,000 USDC</td><td>Fee miscalculation, edge-case revert</td></tr>
+        <tr><td>Low</td><td>$100 – $1,000 USDC</td><td>Gas optimisation, documentation errors</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout tip">
+    <div class="callout-ico">▸</div>
+    <div class="callout-body"><strong>Responsible disclosure.</strong> Submit findings to <code>security@predix.io</code> with a PoC. Allow 90 days for remediation before public disclosure. Good-faith submissions are not subject to legal action.</div>
+  </div>
+
+  <h2>Emergency shutdown</h2>
+  <p>All core contracts implement a multi-signature emergency pause (3-of-5 guardian multisig). Pause halts new order submissions and deposits only — withdrawals and settlement remain fully operational.</p>
+</div>
+
+</div><!-- /panel-d -->
+
+</main>
+</div><!-- /shell -->
+
+<script>
+// ── DOC SWITCHER
+function switchDoc(type) {
+  ['user','dev'].forEach(t => {
+    document.getElementById('tab-'+t).classList.toggle('active', t===type);
+    document.getElementById('sidebar-'+t).style.display = t===type ? 'block' : 'none';
+    document.getElementById('panel-'+t[0]).classList.toggle('active', t===type);
+  });
+}
+
+// ── PAGE SHOW
+function show(docType, pageId) {
+  const panel = document.getElementById('panel-' + docType);
+  panel.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const pg = document.getElementById('page-' + pageId);
+  if (pg) { pg.classList.add('active'); window.scrollTo(0,0); }
+
+  const sidebar = document.getElementById('sidebar-' + (docType==='u' ? 'user' : 'dev'));
+  sidebar.querySelectorAll('.nav-item').forEach(n => {
+    n.classList.toggle('active',
+      n.getAttribute('onclick') && n.getAttribute('onclick').includes("'" + pageId + "'")
+    );
+  });
+}
+
+// ── COPY CODE
+function cp(btn) {
+  const code = btn.closest('pre').querySelector('code');
+  navigator.clipboard.writeText(code.innerText).then(() => {
+    btn.textContent = 'copied!';
+    btn.classList.add('ok');
+    setTimeout(() => { btn.textContent = 'copy'; btn.classList.remove('ok'); }, 2000);
+  });
+}
+</script>
+</body>
+</html>
